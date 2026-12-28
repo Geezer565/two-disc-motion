@@ -297,7 +297,7 @@ Since $Y'=(h+h'')v$ and $h+h''>0$, this is a strictly convex curve with support 
 The two endpoint normals and the upward normal have zero support slack and positively span the plane. Hence the feasible translation is uniquely zero. On $I$ we have $E=F\cap I$. Use the arclength on this chain as the budget of unit relative velocities $v(\theta)$. Its density is $h+h''$ on $I$. Split the joint velocity equally between the two midpoint drifts of the preceding example at every direction. As $\varepsilon$ tends to zero the relative length tends to $\pi/2$, so for small $\varepsilon$ it excludes the other arc of length $3\pi/2$. This law is relaxed feasible but fails exact execution on $F\cap I$. No search restricted to open intervals of forced contact can detect this example.
 
 \subsection{Matching any finite set of readings at the original horizon}
-The next result keeps the original speed restrictions, even a nonconvex compact menu. The proof uses the extreme-point argument familiar from purification theory \cite{DWW}. Its geometric input is the exact realization criterion.
+The following consequence of the realization criterion keeps the original speed restrictions, even for a nonconvex compact menu. The measure selection is a classical purification step \cite{DWW}. In particular one can use \cite[Thm.~1 and Remark~2]{JN} on the nonatomic directions with their normalized length measure. Freeze the zero projections and the direction atoms. At each remaining $n$ take actions $u$ with $Pu\ne0$ and $n(u)=n$, using readings $f_j(u)/|Pu|$ including mass and displacement. Their integrability under the given kernel follows by disintegration. The selected command at each direction receives time density $1/|Pu|$ relative to the original length measure. We give a direct extreme-point proof below.
 
 \begin{thm}[Finite statistics and exact motion]\label{thm:pur}
 Fix a compact command set $U$, legal endpoints and horizon. Let $\mu$ on $U$ admit a relaxed motion. Given any finite list of continuous functions $f_1,\ldots,f_k$ on $U$, there is an exact motion with law $\nu$ on $U$ satisfying
@@ -646,6 +646,12 @@ A. Dvoretzky, A. Wald and J. Wolfowitz.
 Elimination of randomization in certain statistical decision procedures and zero-sum two-person games.
 \emph{Annals of Mathematical Statistics} 22, 1--21, 1951.
 \art{10.1214/aoms/1177729689}.
+
+\bibitem{JN}
+A. Ja\'skiewicz and A. S. Nowak.
+On a generalization of the Dvoretzky--Wald--Wolfowitz theorem with an application to a robust optimization problem.
+\art{10.1016/j.jmaa.2018.09.002}.
+\href{https://arxiv.org/abs/1712.07577}{arXiv:1712.07577}.
 
 \bibitem{AKR}
 N. Augier, M. Korda and R. Rios-Zertuche.
