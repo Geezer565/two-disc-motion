@@ -1,6 +1,8 @@
 # Exact velocity distributions for two discs avoiding collision
 
-[Xiaobing Ma](https://orcid.org/0009-0009-4551-1916) and [Kezhuo Yang](https://orcid.org/0009-0008-8261-0596)
+[Xiaobing Ma](https://orcid.org/0009-0009-4551-1916), [Kezhuo Yang](https://orcid.org/0009-0008-8261-0596), and [Daoyan Chen](mailto:2024312149@stu.hit.edu.cn)
+
+South China University of Technology · Shanghai Jiao Tong University · Harbin Institute of Technology, Shenzhen
 
 [Preprint (PDF)](paper/disc-laws.pdf) · [LaTeX source](paper/disc-laws.tex) · [Two-disc exchange (HTML, Chinese)](examples/exchange.html)
 
