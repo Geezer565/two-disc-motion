@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>两台扫地机器人如何安全换位？ · 双盘运动实验</title>
+<style>
+:root{
+  --paper:#f5f5f0;--ink:#152f34;--muted:#55676a;--line:#d6e0dc;--mint:#006e60;--tint:#e3f4ee;
+  --board:#122f36;--lime:#a8f5c5;--amber:#ac520c;--red:#b52f35;--rose:#ffebe6;
+  --body:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --digits:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-family:var(--body);color:var(--ink);background:var(--paper);font-synthesis:none;
+  -webkit-text-size-adjust:100%;line-height:1.55
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,figure{margin:0}
+body{font-size:15px}
+button,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;border-radius:10px;background:transparent;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;min-height:44px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #176ee5;outline-offset:3px}
+button:active{transform:translateY(1px)}
+input{margin:0}
+svg{display:block}
+[hidden]{display:none!important}
+:is(.number,output,.sequence b,.readout strong){font-family:var(--digits);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+main{width:min(1080px,94%);margin:auto;padding:clamp(18px,3.2vw,42px) 0 32px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:22px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--mint);font-size:13px;letter-spacing:.14em;font-weight:650;margin-bottom:9px}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.32;letter-spacing:-.04em;font-weight:750}
+.intro{font-size:15px;color:var(--muted);margin-top:8px}
+.intro strong{color:var(--ink);font-weight:600}
+.verdict{display:grid;grid-template-columns:auto auto;gap:3px 20px;align-items:center;padding:12px 18px;border-radius:15px;color:var(--mint);background:var(--tint);border:1px solid #c6e2d9;flex:none}
+.verdict.bad{color:var(--red);background:var(--rose);border-color:#f2c8be}
+#status{font-weight:700;display:flex;align-items:center;gap:6px;font-size:16px;grid-column:1/-1}
+#status svg{flex:none}
+.verdict span{font-size:13px;font-weight:500}
+#minimum{font-size:22px;line-height:1.15;font-weight:bold;text-align:right}
+.experiment{border-radius:22px;background:white;overflow:hidden;box-shadow:0 2px 3px #123b3210,0 14px 45px #123b320a;border:1px solid var(--line)}
+.views{display:grid;grid-template-columns:1fr 1fr}
+figure{min-width:0;position:relative;isolation:isolate}
+.physical{background:#eeeee6}
+.relative{background:var(--board);color:#eff9f7}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:19px 23px 0;line-height:1.4;gap:4px}
+figcaption h2{font-size:16px;font-weight:650}
+figcaption span{font-size:13px;color:#495f60}
+.relative figcaption span{color:#bbd4d4}
+figcaption .number{font-size:15px;font-weight:600}
+#live.danger{color:var(--red);font-weight:bold}
+.vacuum,.plot{width:100%;aspect-ratio:500/330;overflow:hidden}
+.vacuum text,.plot text{font-family:var(--body)}
+.vacuum .ident{font:bold 19px var(--digits);fill:white;text-anchor:middle}
+.plot .axis-text{font-size:14px;fill:#deeeee;font-weight:600}
+#zoneText{font-size:14px;letter-spacing:2px;fill:#ffbeb3}
+#zoneEq{font:13px var(--digits);fill:#ffbeb3}
+#replay{background:#eff3f1;min-width:43px;padding:0 11px}
+#play{background:var(--mint);color:white;min-width:100px}
+.player{display:flex;align-items:center;padding:13px 22px;gap:9px;border-bottom:1px solid var(--line)}
+#mode{font-size:13px;white-space:nowrap;color:var(--ink);display:flex;align-items:center;gap:7px;padding:0 6px}
+#direction{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;color:var(--mint);font-family:system-ui,sans-serif;font-size:18px;font-weight:600;background:#e3f3ed}
+#clock{font-size:14px;white-space:nowrap;text-align:right;letter-spacing:-.04em}
+#clock span{color:var(--muted)}
+.scrub{flex:1;min-width:58px;display:flex;align-items:center;margin:0 7px;position:relative;height:44px}
+input[type=range]{appearance:none;-webkit-appearance:none;display:block;height:44px;width:100%;position:relative;background:transparent;z-index:1;accent-color:var(--mint);touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{background:transparent;height:6px;border-radius:8px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;background:white;border:4px solid var(--mint);border-radius:50%;margin-top:-6px;box-shadow:0 1px 5px #07383133}
+input[type=range]::-moz-range-track{background:transparent;height:6px}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:18px;height:18px;background:white;border:4px solid var(--mint);border-radius:50%;box-shadow:0 1px 5px #07383133}
+.track{position:absolute;inset:calc(50% - 3px) 9px auto;border-radius:5px;height:6px;background:linear-gradient(to right,var(--mint) 0 var(--pct),#dce6e2 var(--pct) 100%);pointer-events:none}
+.track i{position:absolute;top:0;width:2px;height:6px;background:white;transform:translateX(-1px)}
+.control{display:grid;grid-template-columns:1fr 1fr;padding:23px 0 24px}
+.control>div{min-width:0;padding:0 25px}
+.metrics{border-left:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.head h2{font-size:17px;font-weight:650}
+.head .minor{font-size:13px;color:var(--muted)}
+#allocation{font-weight:700;font-size:17px;color:var(--mint)}
+.adjust{margin-top:5px;height:44px;position:relative}
+.adjust .track{inset-inline:12px;background:linear-gradient(to right,#167b6d 0 var(--pct),#b2cec4 var(--pct) 100%)}
+#split::-webkit-slider-thumb{width:24px;height:24px;margin-top:-9px;border-width:6px}
+#split::-moz-range-thumb{width:24px;height:24px;border-width:6px}
+.presets{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:-4px}
+.presets button{color:var(--muted);min-height:38px;padding:0 8px;font-size:13px;font-weight:500;white-space:nowrap;gap:5px}
+.presets button[aria-pressed=true]{color:var(--mint);background:var(--tint);font-weight:700}
+.sequence{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:14px;gap:5px}
+.sequence span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.sequence strong{font-size:12px;display:inline-grid;place-items:center;border-radius:6px;width:20px;height:20px;background:#e6eeea;color:#365a53}
+.sequence b{font-size:14px;color:var(--ink);font-weight:500}
+.sequence .current strong{background:var(--mint);color:white}
+.sequence .omitted{text-decoration:line-through;opacity:.55}
+.sequence i{color:#7c958e;font-size:12px;font-style:normal}
+.nearest{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.nearest button{display:flex;justify-content:space-between;gap:6px;padding:12px;background:#f4f7f5;flex-wrap:wrap;box-shadow:inset 0 0 0 1px #dce6e2;text-align:left}
+.readout span{font-size:13px;font-weight:500}
+.readout strong{font-size:20px;color:var(--mint);font-weight:700}
+.readout.warn strong{color:var(--red)}
+.readout.warn{background:#fff5f2;box-shadow:inset 0 0 0 1px #f2d6cf}
+.readout svg{color:var(--muted)}
+#diagnosis{color:#405556;font-size:14px;line-height:1.65;min-height:3.3em}
+details{margin-top:20px;padding:0 4px;max-width:100%}
+summary{font-size:16px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:46px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";border:1px solid #cbdad4;border-radius:50%;height:26px;width:26px;display:grid;place-items:center;color:var(--mint);font-size:16px}
+details[open] summary::after{content:"−"}
+.proof{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;margin:12px 0 0;color:#425758;line-height:1.85;font-size:14px}
+.proof p+p{margin-top:.6em}
+.proof strong{color:var(--ink)}
+.proof table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{font-weight:500;padding:6px 2px;border-bottom:1px solid #d3dfda;text-align:left}
+th{font-size:13px;color:var(--muted)}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--ink);white-space:nowrap}
+.dialog{color:var(--red);padding:20px}
+@media(hover:hover){
+ button:not(#play):hover{filter:brightness(.96);background-color:#e7efeb}
+ #play:hover{background:#075b50}
+ summary:hover{color:var(--mint)}
+}
+@media(min-width:931px) and (max-height:810px){
+ main{width:min(980px,94%);padding-top:17px}
+ header{margin-bottom:14px}
+ h1{font-size:30px}
+ .intro{font-size:14px;margin-top:5px}
+ figcaption{padding-top:12px}
+ .player{padding-block:8px}
+ .control{padding-block:16px}
+}
+@media(max-width:930px){
+ .control>div{padding:0 18px}
+ .nearest button{padding:9px 12px}
+ .readout svg{display:none}
+ .sequence{gap:2px}
+ .sequence span{gap:3px}
+ figcaption{padding:15px 16px 0}
+ .presets button{padding:0 4px;font-size:12px}
+ .head .minor{font-size:12px}
+ .verdict{padding:12px 15px}
+ .intro{font-size:14px}
+ .vacuum,.plot{aspect-ratio:430/330}
+ .player{padding:12px 15px}
+}
+@media(max-width:760px){
+ main{width:min(96%,650px);padding:20px 0 26px}
+ header{display:block;margin:0 8px 14px}
+ .eyebrow{font-size:12px;margin-bottom:6px}
+ h1{font-size:clamp(22px,5.6vw,30px)}
+ .intro{font-size:13px;margin-top:6px}
+ .verdict{margin-top:12px;display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:10px}
+ .verdict span{margin-left:auto;font-size:12px}
+ #status{font-size:14px}
+ #minimum{font-size:18px}
+ .experiment{border-radius:16px}
+ .control{display:block;padding:0}
+ .control>div{padding:16px}
+ .metrics{border:0;border-top:1px solid var(--line)}
+ .head h2{font-size:16px}
+ .presets button{padding:0 8px;font-size:13px;min-height:44px}
+ .sequence{justify-content:space-around;margin-top:10px}
+ .readout svg{display:block}
+ .nearest button{padding:11px}
+ #diagnosis{font-size:13px;min-height:0}
+ .proof{grid-template-columns:1fr;gap:12px}
+ details{padding:0 12px;margin-top:12px}
+ .player{gap:6px;flex-wrap:wrap;padding:8px 14px}
+ #play{min-width:79px;padding:0 12px}
+ #mode{font-size:12px}
+ #clock{font-size:13px}
+ .vacuum,.plot{aspect-ratio:1/1}
+ figcaption{padding:13px 12px 0}
+ figcaption h2{font-size:14px}
+ .relative figcaption span,.physical figcaption span{font-size:12px}
+}
+@media(max-width:560px){
+ .player{display:grid;grid-template-columns:auto auto 1fr auto;padding:9px 12px 2px;column-gap:7px;row-gap:0}
+ .scrub{grid-column:1/-1;grid-row:2;margin:0}
+ #mode{justify-self:center;padding:0 2px;gap:4px}
+ #direction{width:21px;height:21px;font-size:15px}
+ #clock{font-size:12px}
+ #play{min-width:72px;font-size:14px}
+ #replay{padding:0 9px}
+ .relative .detail,.physical .detail,#zoneEq{display:none}
+ .plot .axis-text{font-size:22px}
+ #zoneText{font-size:21px}
+ .vacuum .ident{font-size:22px}
+ figcaption{padding:12px 10px 0}
+ figcaption h2{font-size:13px}
+ figcaption .number{font-size:13px}
+ .sequence{justify-content:space-between}
+ .readout svg{display:none}
+ .nearest{margin:10px 0}
+ .readout strong{font-size:18px}
+ .nearest button{padding:10px}
+}
+@media(max-width:385px){
+ .intro{font-size:12px}
+ .head h2{font-size:15px}
+ .control>div{padding:14px 12px}
+ .presets button{font-size:12px;padding:0 3px;gap:3px}
+ .sequence b{font-size:12px}
+ .sequence strong{height:17px;width:17px;font-size:11px}
+ .nearest button{gap:3px;padding:8px 7px}
+ .readout span{font-size:12px}
+ .readout strong{font-size:16px}
+ #mode{font-size:11px}
+ #direction{display:none}
+ .head .minor{font-size:11px}
+ .player{column-gap:4px;padding:8px 9px 0}
+ #play{min-width:63px;padding:0 8px}
+ #clock{font-size:11px}
+ #status{font-size:13px}
+ .verdict{gap:6px;padding:8px}
+ .verdict span{font-size:11px}
+ #minimum{font-size:16px}
+ figcaption{padding:10px 7px 0}
+ figcaption h2{font-size:12px}
+ .plot .axis-text,#zoneText{font-size:24px}
+ .sequence i{font-size:10px}
+}
+@media(max-width:350px){h1{font-size:19px}}
+@media print{body{background:white}main{max-width:none}button{color:var(--ink)}.experiment{break-inside:avoid}details .proof{display:grid}.player{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <div class="eyebrow"><svg width="36" height="22" viewBox="0 0 36 22" aria-hidden="true">
+   <circle cx="9" cy="12" r="8" fill="#087a6b"/><circle cx="27" cy="10" r="8" fill="#de792f"/>
+   <path d="M3 5Q8 0 16 3M33 17Q28 22 20 19" fill="none" stroke="#17473e" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>双盘运动实验</div>
+  <h1>两台扫地机器人如何安全换位？</h1>
+  <p class="intro">三档指令的总时长各自固定。试着把<strong>第一档的 0.50 秒</strong>分给开头和结尾，让两台机器人只接触、不重叠。</p>
+ </div>
+ <div class="verdict" id="verdict" role="status" aria-live="polite" aria-atomic="true">
+  <div id="status"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path id="statusIcon" d="M6 10l3 3 5-6"/></svg><b id="result">全程安全</b></div>
+  <span>全程最小净距</span><output id="minimum">0.000</output>
+ </div>
+</header>
+<noscript><p class="dialog">此演示需要浏览器开启 JavaScript。</p></noscript>
+<section class="experiment" aria-label="同步运动演示">
+<div class="views">
+<figure class="physical">
+ <figcaption><h2>俯视图</h2><span><span class="detail">当前</span>净距 <b class="number" id="live">0.000</b></span></figcaption>
+ <svg class="vacuum" viewBox="0 0 500 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A 从左向右，B 从右向左。两台圆形扫地机器人沿虚线交换位置。红色阴影表示重叠。">
+ <defs>
+  <pattern id="tile" width="112" height="112" patternUnits="userSpaceOnUse" x="26" y="53">
+   <path d="M0 112V0H112" fill="none" stroke="#c5cdbf" stroke-width="1.4"/>
+   <path d="M1 112V1H112" fill="none" stroke="#fff" stroke-width="1.4"/>
+   <path d="M54 56h4m-2-2v4" stroke="#c2c9bd" stroke-width=".8"/>
+  </pattern>
+  <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#eeeee6"/><stop offset=".2" stop-color="#eeeee6" stop-opacity="0"/><stop offset=".83" stop-color="#eeeee6" stop-opacity="0"/><stop offset="1" stop-color="#eeeee6"/></linearGradient>
+  <radialGradient id="shadow"><stop offset=".7" stop-color="#283b39" stop-opacity=".32"/><stop offset=".84" stop-color="#283b39" stop-opacity=".18"/><stop offset="1" stop-color="#283b39" stop-opacity="0"/></radialGradient>
+  <linearGradient id="shell" x1="0" x2=".75" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#fdfefb"/><stop offset=".82" stop-color="#e1e6e5"/><stop offset="1" stop-color="#cad0cf"/></linearGradient>
+  <linearGradient id="trim" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#586866"/><stop offset=".4" stop-color="#334545"/><stop offset="1" stop-color="#182d31"/></linearGradient>
+  <linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".33"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#031b26" stop-opacity=".27"/></linearGradient>
+  <g id="housing">
+   <circle r="55" fill="url(#trim)"/>
+   <circle r="52" fill="url(#shell)"/>
+   <path d="M-48-15 A50 50 0 0 1 48-15" fill="none" stroke="#fff" stroke-width="2"/>
+   <path d="M-50-12 Q0-24 50-12" fill="none" stroke="#a5b4b1" stroke-width="1"/>
+   <path d="M-32 36 Q0 48 32 36" fill="none" stroke="#b7c3be"/>
+   <rect x="-15" y="-39" width="30" height="10" rx="5" fill="url(#trim)"/>
+   <circle cx="-8" cy="-34" r="2.2" fill="#78dde0"/><circle cx=".5" cy="-34" r="1.3" fill="#adc5bc"/><circle cx="8" cy="-34" r="1.3" fill="#adc5bc"/>
+   <circle cy="2" r="24" fill="#102c37" opacity=".15"/><circle r="23.5" fill="#afbfbc"/>
+   <circle cy="-1" r="22.5" fill="url(#shell)"/><circle cy="-1" r="19" fill="currentColor"/><circle cy="-1" r="19" fill="url(#shine)"/>
+   <g fill="#7b918e"><rect x="-10" y="30" width="3" height="2.5" rx="1"/><rect x="-4" y="30" width="3" height="2.5" rx="1"/><rect x="2" y="30" width="3" height="2.5" rx="1"/><rect x="8" y="30" width="3" height="2.5" rx="1"/></g>
+   <path d="M-39 21a44 44 0 0 1-5-19M39 21a44 44 0 0 0 5-19" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <clipPath id="clipA"><circle r="55" id="outlineA"/></clipPath>
+  <pattern id="overlap" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#d53740"/><path d="M0 0V7" stroke="#ffd4be" stroke-width="3"/></pattern>
+ </defs>
+ <path d="M0 0H500V330H0Z" fill="url(#tile)"/><path d="M0 0H500V330H0Z" fill="url(#fade)"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path id="planA" stroke="#01796e" stroke-dasharray="5 6" stroke-width="2.2" opacity=".69"/>
+  <path id="planB" stroke="#bf641b" stroke-dasharray="5 6" stroke-width="2.2" opacity=".75"/>
+  <path id="doneA" stroke="#04776c" stroke-width="3"/>
+  <path id="doneB" stroke="#c15e16" stroke-width="3"/>
+  <path id="arrowA" d="M-5-5L1 0l-6 5" stroke="#01796e" stroke-width="3"/>
+  <path id="arrowB" d="M-5-5L1 0l-6 5" stroke="#b1540e" stroke-width="3"/>
+ </g>
+ <g fill="url(#shadow)"><circle r="66" id="shadeA"/><circle r="66" id="shadeB"/></g>
+ <g id="robotA" color="#007866"><use href="#housing"/><text y="5" class="ident">A</text></g>
+ <g id="robotB" color="#c36217"><use href="#housing"/><text y="5" class="ident">B</text></g>
+ <g id="clash" visibility="hidden">
+  <circle id="outlineB" r="55" fill="url(#overlap)" clip-path="url(#clipA)"/>
+  <circle id="warningA" r="53.5" stroke="#cb3431" stroke-width="3" fill="none"/>
+  <circle id="warningB" r="53.5" stroke="#cb3431" stroke-width="3" fill="none"/>
+ </g>
+ </svg>
+</figure>
+<figure class="relative">
+ <figcaption><h2>相对轨迹</h2><span><span class="detail">以 A 为原点　</span>B − A</span></figcaption>
+ <svg class="plot" viewBox="0 0 500 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="B 相对 A 的位置从右向左绕过半径为一的禁入区。标出的两个圆点是两条斜边上离原点最近的位置。">
+ <defs>
+  <pattern id="grid" x="44" y="46.5" width="51.5" height="51.5" patternUnits="userSpaceOnUse"><path d="M51.5 0H0V51.5" stroke="#34545a" stroke-width="1.2" fill="none"/></pattern>
+  <pattern id="exclusion" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="8" fill="#413d40"/><path d="M0 0V8" stroke="#534445" stroke-width="2.4"/></pattern>
+  <linearGradient id="boardFade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#122f36"/><stop offset=".17" stop-color="#122f36" stop-opacity="0"/><stop offset=".87" stop-color="#122f36" stop-opacity="0"/><stop offset="1" stop-color="#122f36"/></linearGradient>
+ </defs>
+ <path d="M0 0H500V330H0Z" fill="url(#grid)"/><path d="M0 0H500V330H0Z" fill="url(#boardFade)"/>
+ <circle cx="250" cy="201" r="103" stroke="#f29b89" fill="url(#exclusion)" stroke-width="1.8"/>
+ <path d="M66 201H434M250 15V322" stroke="#a1bab7" stroke-opacity=".38" stroke-width="1.1"/>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path id="spokes" stroke="#efdbb6" stroke-dasharray="4 5" stroke-width="1.5"/>
+  <path id="route" stroke="#8bdac6" stroke-width="3.5"/>
+  <path id="trace" stroke="#cdfad5" stroke-width="4.5"/>
+  <path id="inDisk" stroke-width="6.5" stroke="#ff635d"/>
+  <path id="arrow2" d="M-6-6L1 0l-7 6" stroke="#a7f0d8" stroke-width="3"/>
+  <path id="arrow3" d="M-6-6L1 0l-7 6" stroke="#a7f0d8" stroke-width="3"/>
+ </g>
+ <circle id="foot2" r="5.6" stroke="#122f36" stroke-width="2.5"/>
+ <circle id="foot3" r="5.6" stroke="#122f36" stroke-width="2.5"/>
+ <circle cx="250" cy="201" r="3.3" fill="#eed8c1"/>
+ <g text-anchor="middle">
+  <text x="250" y="237" id="zoneText">禁入区</text>
+  <text x="250" y="257" id="zoneEq">|B − A| &lt; 1</text>
+  <text x="371" y="229" class="axis-text">起</text><text x="129" y="229" class="axis-text">终</text>
+ </g>
+ <circle cx="353" cy="201" r="4.8" fill="#122f36" stroke="#f1e9d6" stroke-width="2.2"/>
+ <rect x="142" y="196" width="10" height="10" rx="1.5" fill="#122f36" stroke="#f1e9d6" stroke-width="2.2"/>
+ <g id="probe" fill="#cdfad5"><circle r="13" opacity=".2"/><circle r="7" stroke="#122f36" stroke-width="2"/><circle r="2" fill="#122f36"/></g>
+ </svg>
+</figure>
+</div>
+<div class="player">
+ <button type="button" id="play">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M3 2L14 8 3 14Z"/></svg>
+  <span id="playLabel">播放</span>
+ </button>
+ <button type="button" id="replay" aria-label="从头重播" title="从头重播">
+  <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a7.3 7.3 0 1 1 .8 6M3 3v5h5"/></svg>
+ </button>
+ <div id="mode"><span id="direction">→</span><span id="phase">第 1 档</span></div>
+ <label class="scrub">
+  <span class="track" id="track"><i id="mark1"></i><i id="mark2"></i><i id="mark3"></i></span>
+  <input id="time" type="range" value="0" min="0" max="10000" step="1" aria-label="拖动查看运动时刻">
+ </label>
+ <div id="clock" class="number"><b id="now">0.00</b><span> / 3.83 s</span></div>
+</div>
+<div class="control">
+ <div>
+  <div class="head"><h2><label for="split">第一档分给开头的时长</label></h2><output for="split" id="allocation">a = 0.25 s</output></div>
+  <div class="adjust">
+   <span id="splitTrack" class="track" style="--pct:50%"></span>
+   <input type="range" min="0" max="0.5" step="0.01" value="0.25" id="split" aria-label="第一档分给开头的秒数">
+  </div>
+  <div class="presets" role="group" aria-label="三种时间分配">
+   <button type="button" data-split="0" aria-pressed="false">全放末尾 <span class="number">0</span></button>
+   <button type="button" data-split="0.25" aria-pressed="true">平分 <span class="number">0.25</span></button>
+   <button type="button" data-split="0.5" aria-pressed="false">全放开头 <span class="number">0.50</span></button>
+  </div>
+  <div class="sequence" id="sequence" aria-label="各档顺序与时长，单位秒">
+   <span id="seg0"><strong>1</strong><b id="first">0.25</b></span><i>→</i>
+   <span id="seg1"><strong>2</strong><b>5/3</b></span><i>→</i>
+   <span id="seg2"><strong>3</strong><b>5/3</b></span><i>→</i>
+   <span id="seg3"><strong>1</strong><b id="last">0.25</b></span>
+  </div>
+ </div>
+ <div class="metrics">
+  <div class="head"><h2>两段斜行的最小净距</h2><span class="minor">点击查看最近点</span></div>
+  <div class="nearest">
+   <button type="button" class="readout" id="jump2" aria-label="跳到第 2 档的最近点">
+    <span>↖ 第 2 档</span><strong id="val2">0.000</strong>
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+   </button>
+   <button type="button" class="readout" id="jump3" aria-label="跳到第 3 档的最近点">
+    <span>↙ 第 3 档</span><strong id="val3">0.000</strong>
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+   </button>
+  </div>
+  <p id="diagnosis"></p>
+ </div>
+</div>
+</section>
+<details id="why">
+ <summary>为什么只有平分才安全？</summary>
+ <div class="proof">
+  <div>
+   <p>把机器人直径取为 1，允许外壳相切。令 <span class="math">r = B − A</span> 为两圆心之差。机器人 A 和 B 的圆心始终位于 <span class="math">−r/2</span> 和 <span class="math">r/2</span>，初始时 <span class="math">r = (1, 0)</span>，换位后 <span class="math">r = (−1, 0)</span>。</p>
+   <table aria-label="三档相对速度和规定总时长">
+    <thead><tr><th>指令</th><th>相对速度</th><th>总时长（秒）</th></tr></thead>
+    <tbody><tr><td>1 →</td><td class="number">(1, 0)</td><td>1/2</td></tr>
+    <tr><td>2 ↖</td><td class="number">(−3/4, 1)</td><td>5/3</td></tr>
+    <tr><td>3 ↙</td><td class="number">(−3/4, −1)</td><td>5/3</td></tr></tbody>
+   </table>
+   <p>全程用时恰为 <span class="math">23/6</span> 秒。动画以半速播放。净距是圆心距离减 1，数值为负时表示圆盘重叠。拖动分配滑块会自动暂停，画面跳到斜行时两台机器人最靠近的时刻。</p>
+  </div>
+  <div>
+   <p><strong>第一档必须拆开。</strong> 两台机器人起初相切，若用第 2 或第 3 档起步，圆心距离会立刻小于 1。从终点倒推也一样。所以开头和结尾都得用第 1 档，任何不拆分的排列都会失败。</p>
+   <p><strong>两段斜行都得避开原点。</strong> 第 1 档先运行 <span class="math">a</span> 秒后，相对位置为 <span class="math">(1 + a, 0)</span>。第 2 档沿直线 <span class="math">4x + 3y = 4(1 + a)</span> 运动。第 3 档沿直线 <span class="math">−4x + 3y = 4(1.5 − a)</span> 运动。</p>
+   <p>从原点向两条直线作垂线。第 2 档从起点走到垂足用 <span class="math">12(1 + a)/25</span> 秒，第 3 档从终点倒推至垂足用 <span class="math">12(1.5 − a)/25</span> 秒。两者都在 0.48 到 0.72 秒之间，所以垂足均在线段内。</p>
+   <p>由点到直线的距离公式，两段的最小净距分别为 <span class="math">0.8a − 0.2</span> 和 <span class="math">0.2 − 0.8a</span>。要让两者都非负，只有 <strong>a = 0.25 秒</strong>。此时三档指令恰好能用四段完成。把 2、3 档顺序对调，轨迹上下镜像，结论不变。</p>
+  </div>
+ </div>
+</details>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const leg = 5 / 3, total = .5 + 2 * leg;
+  const commands = [1,2,3,1], signs = ['→','↖','↙','→'];
+  const split = $('split'), time = $('time');
+  let a = .25, t = 0, cuts, vertices, closest, margins, playing = false, raf = 0, previous = 0;
+  const setText = (id,value) => {
+    const node = $(id);
+    if(node.textContent !== value) node.textContent = value;
+  };
+  const attr = (id,key,value) => $(id).setAttribute(key,value);
+  const fmt = (x, signed = false) => {
+    if (Math.abs(x)<1e-10) return '0.000';
+    const sign = x < 0 ? '−' : signed ? '+' : '';
+    return sign + (Math.abs(x)<.0005 ? 'ε' : Math.abs(x).toFixed(3));
+  };
+  const at = x => {
+    if (x < cuts[1]) return [1+x,0];
+    if (x < cuts[2]) return [1+a-.75*(x-a),x-a];
+    if (x < cuts[3]) return [a-1.5+.75*(cuts[3]-x),cuts[3]-x];
+    return [-1-(total-x),0];
+  };
+  const physA = ([x,y]) => [250-55*x,165+55*y];
+  const physB = ([x,y]) => [250+55*x,165-55*y];
+  const rel = ([x,y]) => [250+103*x,201-103*y];
+  function drawPath(id,points,map) {
+    attr(id,'d',points.length ? 'M'+points.map(p=>map(p).join(',')).join('L') : '');
+  }
+  function place(id,[x,y]) {attr(id,'cx',x);attr(id,'cy',y)}
+  function shift(id,[x,y],angle=0){attr(id,'transform','translate('+x+' '+y+') rotate('+angle+')')}
+  function editSchedule() {
+    const c = Math.round(+split.value * 100);
+    a = c/100;
+    cuts = [0,a,a+leg,a+2*leg,total];
+    vertices = [[1,0],[1+a,0],[a-.25,leg],[a-1.5,0],[-1,0]];
+    // The two perpendicular feet are inside both finite legs for every 0 <= a <= 1/2.
+    closest = [a+12*(1+a)/25, cuts[3]-12*(1.5-a)/25];
+    margins = [(c-25)*.008,(25-c)*.008];
+    const minimum = Math.min(...margins), unsafe = c!==25, side = c<25 ? 0 : 1;
+    setText('first',a.toFixed(2));setText('last',(.5-a).toFixed(2));
+    setText('allocation','a = '+a.toFixed(2)+' s');
+    split.setAttribute('aria-valuetext','开头 '+a.toFixed(2)+' 秒，结尾 '+(.5-a).toFixed(2)+' 秒');
+    $('splitTrack').style.setProperty('--pct',2*c+'%');
+    document.querySelectorAll('[data-split]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.split === a));
+    setText('minimum',fmt(minimum));
+    $('verdict').classList.toggle('bad',unsafe);
+    setText('result',unsafe?'第 '+(2+side)+' 档重叠':'全程安全');
+    attr('statusIcon','d',unsafe?'M10 5v6m0 3v.15':'M6 10l3 3 5-6');
+    $('seg0').classList.toggle('omitted',c===0);
+    $('seg3').classList.toggle('omitted',c===50);
+    $('sequence').setAttribute('aria-label','指令顺序与时长。'+(c?'第一档 '+a.toFixed(2)+' 秒，':'')+'第二档和第三档各三分之五秒'+(c<50?'，第一档 '+(.5-a).toFixed(2)+' 秒':''));
+    for (let j=1;j<=3;j++) $('mark'+j).style.left = 100*cuts[j]/total+'%';
+    let reason = '开头和结尾各用 0.25 秒，两段斜行都恰好相切。净距等于 0 时，两台机器人可以安全通过。';
+    if(unsafe){
+      const all = c===0 || c===50;
+      const shortage = Math.abs(.25-a).toFixed(2);
+      reason = (all?'不拆分会失败。':'')+(side===0?'开头':'结尾')+'少了 '+shortage+' 秒，第 '+(2+side)+' 档的圆心距离最小为 '+(1+minimum).toFixed(3)+'，小于一个直径。';
+    }
+    setText('diagnosis',reason);
+    drawPath('planA',vertices,physA);drawPath('planB',vertices,physB);drawPath('route',vertices,rel);
+    drawPath('spokes',[at(closest[0]),[0,0],at(closest[1])],rel);
+    const angle=Math.atan2(1,-.75)*180/Math.PI;
+    shift('arrowA',physA(at(a+leg*.78)),180-angle);
+    shift('arrowB',physB(at(a+leg*.78)),-angle);
+    shift('arrow2',rel(at(a+leg*.79)),-angle);
+    shift('arrow3',rel(at(a+leg*1.22)),angle);
+    for (let i=0;i<2;i++){
+      const num = i+2, m=margins[i];
+      setText('val'+num,fmt(m,true));
+      $('jump'+num).classList.toggle('warn',m<0);
+      attr('jump'+num,'aria-label','第 '+num+' 档最小净距 '+m.toFixed(3)+'，点击跳到最近点');
+      place('foot'+num,rel(at(closest[i])));
+      attr('foot'+num,'fill',m<0?'#ff877b':m>0?'#dfebed':'#ffda8b');
+    }
+    // Highlight only the segment strictly inside the unit disk, not sampled frames.
+    const half = Math.sqrt(Math.max(0,1-(1+minimum)**2))/1.25;
+    drawPath('inDisk',unsafe?[at(closest[side]-half),at(closest[side]+half)]:[],rel);
+    return unsafe?closest[side]:closest[0];
+  }
+  function render(x){
+    t = Math.max(0,Math.min(total,x));
+    const r = at(t), pA=physA(r),pB=physB(r);
+    const gap = Math.hypot(...r)-1, clash = gap < -1e-10;
+    const phase = t<cuts[1]?0:t<cuts[2]?1:t<cuts[3]?2:3;
+    const path = [...vertices.slice(0,phase+1),r];
+    drawPath('doneA',path,physA);drawPath('doneB',path,physB);drawPath('trace',path,rel);
+    shift('robotA',pA);shift('robotB',pB);shift('probe',rel(r));
+    attr('probe','fill',clash?'#ff7d6c':'#cdfad5');
+    for(const [which,point] of [['A',pA],['B',pB]]){
+      place('outline'+which,point);place('warning'+which,point);
+      place('shade'+which,[point[0]+1,point[1]+4]);
+    }
+    attr('clash','visibility',clash?'visible':'hidden');
+    setText('live',fmt(gap));
+    $('live').classList.toggle('danger',clash);
+    setText('phase',t===total?(a===.25?'已换位':'已结束'):'第 '+commands[phase]+' 档');
+    setText('direction',t===total?(a===.25?'✓':'!'):signs[phase]);
+    for(let i=0;i<4;i++) $('seg'+i).classList.toggle('current',t<total&&i===phase);
+    setText('now',t.toFixed(2));
+    $('track').style.setProperty('--pct',100*t/total+'%');
+    time.value=Math.round(t/total*10000);
+    time.setAttribute('aria-valuetext',t.toFixed(2)+' 秒，当前净距 '+gap.toFixed(3));
+  }
+  function tick(stamp){
+    if(!playing)return;
+    if(!previous) previous=stamp;
+    const dt = (stamp-previous)/2000;
+    previous=stamp;
+    render(t+dt);
+    if(t>=total) setPlaying(false);
+    else raf=requestAnimationFrame(tick);
+  }
+  function setPlaying(next){
+    cancelAnimationFrame(raf);
+    playing=next;previous=0;
+    if(next){
+      if(t>=total) render(0);
+      raf=requestAnimationFrame(tick);
+    }
+    setText('playLabel',next?'暂停':'播放');
+    attr('playIcon','d',next?'M3 2h4v12H3zM10 2h4v12h-4z':'M3 2L14 8 3 14Z');
+    $('play').setAttribute('aria-label',next?'暂停动画':'播放动画');
+  }
+  function seek(x){setPlaying(false);render(x)}
+  function changeA(){seek(editSchedule())}
+  $('play').addEventListener('click',()=>setPlaying(!playing));
+  $('replay').addEventListener('click',()=>{render(0);setPlaying(true)});
+  $('jump2').addEventListener('click',()=>seek(closest[0]));
+  $('jump3').addEventListener('click',()=>seek(closest[1]));
+  time.addEventListener('input',()=>seek(time.valueAsNumber*total/10000));
+  split.addEventListener('input',changeA);
+  document.querySelectorAll('[data-split]').forEach(b=>b.addEventListener('click',()=>{split.value=b.dataset.split;changeA()}));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space' && e.target===document.body && !e.repeat){e.preventDefault();setPlaying(!playing)}
+  });
+  split.value='.25';
+  editSchedule();
+  render(0);
+})();
+</script>
+</body>
+</html>

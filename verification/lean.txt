@@ -1,0 +1,445 @@
+Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+Built Fan.lean d7144053e2905e9844adafae3d5acfbe16c8321cf5d318394938dcd748eb7dfe 71 theorems
+Built Cut.lean 7f7de7401cf64f292bab74d34282b8a09838364dd8ffc3e45d515ec26aa17ed6 43 theorems
+Built Locks.lean 1e205f7af850e7aaf1427d4b0db7f28dc3fde33f044877a10e62902f23aedc36 6 theorems
+Built Balance.lean 7458ef52d76d166b1835b5cbcf3db8e681ebfca01e663d2a8d6a7516cb1232ce 9 theorems
+Fan.zero_add {T : Type} [Fan.Scalar T] (a : T) : 0 + a = a
+'Fan.zero_add' does not depend on any axioms
+Fan.zero_mul {T : Type} [Fan.Scalar T] (a : T) : 0 * a = 0
+'Fan.zero_mul' does not depend on any axioms
+Fan.one_mul {T : Type} [Fan.Scalar T] (a : T) : Fan.Scalar.unit * a = a
+'Fan.one_mul' does not depend on any axioms
+Fan.add_mul {T : Type} [Fan.Scalar T] (a b c : T) : (a + b) * c = a * c + b * c
+'Fan.add_mul' does not depend on any axioms
+Fan.swap {T : Type} [Fan.Scalar T] (a b c : T) : a * (b * c) = b * (a * c)
+'Fan.swap' does not depend on any axioms
+Fan.add_four {T : Type} [Fan.Scalar T] (a b c d : T) : a + b + (c + d) = a + c + (b + d)
+'Fan.add_four' does not depend on any axioms
+Fan.add_nn {T : Type} [Fan.Scalar T] {a b : T} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b
+'Fan.add_nn' does not depend on any axioms
+Fan.mul_nn {T : Type} [Fan.Scalar T] {a b : T} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b
+'Fan.mul_nn' does not depend on any axioms
+Fan.part_le {T : Type} [Fan.Scalar T] {a b : T} (h : 0 ≤ b) : a ≤ a + b
+'Fan.part_le' does not depend on any axioms
+Fan.cancel_factor {T : Type} [Fan.Scalar T] {a : T} (ha : a ≠ 0) (b : T) : a * (Fan.Scalar.inv a * b) = b
+'Fan.cancel_factor' does not depend on any axioms
+Fan.total_nil {T : Type} [Fan.Scalar T] (w : Fan.Vec T 0) : Fan.total w = 0
+'Fan.total_nil' does not depend on any axioms
+Fan.total_cons {T : Type} [Fan.Scalar T] {n : Nat} (w : Fan.Vec T (n + 1)) :
+  Fan.total w = w 0 + Fan.total fun i => w i.succ
+'Fan.total_cons' does not depend on any axioms
+Fan.total_zero {T : Type} [Fan.Scalar T] (n : Nat) : (Fan.total fun x => 0) = 0
+'Fan.total_zero' depends on axioms: [propext]
+Fan.total_add {T : Type} [Fan.Scalar T] {n : Nat} (u v : Fan.Vec T n) :
+  (Fan.total fun i => u i + v i) = Fan.total u + Fan.total v
+'Fan.total_add' depends on axioms: [propext]
+Fan.total_smul {T : Type} [Fan.Scalar T] {n : Nat} (a : T) (u : Fan.Vec T n) :
+  (Fan.total fun i => a * u i) = a * Fan.total u
+'Fan.total_smul' depends on axioms: [propext]
+Fan.total_mul {T : Type} [Fan.Scalar T] {n : Nat} (u : Fan.Vec T n) (a : T) :
+  (Fan.total fun i => u i * a) = Fan.total u * a
+'Fan.total_mul' depends on axioms: [propext, Quot.sound]
+Fan.total_nn {T : Type} [Fan.Scalar T] {n : Nat} {w : Fan.Vec T n} (h : ∀ (i : Fin n), 0 ≤ w i) : 0 ≤ Fan.total w
+'Fan.total_nn' does not depend on any axioms
+Fan.each_le {T : Type} [Fan.Scalar T] {n : Nat} {w : Fan.Vec T n} (h : ∀ (i : Fin n), 0 ≤ w i) (i : Fin n) :
+  w i ≤ Fan.total w
+'Fan.each_le' does not depend on any axioms
+Fan.exchange {T : Type} [Fan.Scalar T] {n m : Nat} (g : Fin m → Fin n → T) :
+  (Fan.total fun j => Fan.total (g j)) = Fan.total fun i => Fan.total fun j => g j i
+'Fan.exchange' depends on axioms: [propext]
+Fan.pay_add {T : Type} [Fan.Scalar T] {n : Nat} (w v f : Fan.Vec T n) :
+  Fan.pay (fun i => w i + v i) f = Fan.pay w f + Fan.pay v f
+'Fan.pay_add' depends on axioms: [propext, Quot.sound]
+Fan.project_add {T : Type} [Fan.Scalar T] {k : Nat} (P : Fin 2 → Fan.Vec T k) (x y : Fan.Vec T k) (a : Fin 2) :
+  Fan.project P (fun j => x j + y j) a = Fan.project P x a + Fan.project P y a
+'Fan.project_add' depends on axioms: [propext, Quot.sound]
+Fan.pay_mix {T : Type} [Fan.Scalar T] {n k : Nat} (w : Fan.Vec T n) (u : Fin n → Fan.Vec T k) (f : Fan.Vec T k) :
+  Fan.pay (Fan.mix w u) f = Fan.pay w fun i => Fan.pay (u i) f
+'Fan.pay_mix' depends on axioms: [propext, Quot.sound]
+Fan.project_mix {T : Type} [Fan.Scalar T] {n k : Nat} (P : Fin 2 → Fan.Vec T k) (w : Fan.Vec T n)
+  (u : Fin n → Fan.Vec T k) (a : Fin 2) : Fan.project P (Fan.mix w u) a = Fan.pay w fun i => Fan.project P (u i) a
+'Fan.project_mix' depends on axioms: [propext, Quot.sound]
+Fan.single {T : Type} [Fan.Scalar T] {k : Nat} {K : Fan.Vec T k → Prop} {f : Fan.Vec T k → T} {t : T} {u : Fan.Vec T k}
+  (ht : 0 ≤ t) (hu : t ≠ 0 → K u) : Fan.Pack K f t (fun l => t * u l) (t * f u)
+'Fan.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.join {T : Type} [Fan.Scalar T] {k : Nat} {K : Fan.Vec T k → Prop} {f : Fan.Vec T k → T} (hf : Fan.Convex K f)
+  {t r a b : T} {u v : Fan.Vec T k} (h : Fan.Pack K f t u a) (g : Fan.Pack K f r v b) :
+  Fan.Pack K f (t + r) (fun l => u l + v l) (a + b)
+'Fan.join' depends on axioms: [Quot.sound]
+Fan.pack_sum {T : Type} [Fan.Scalar T] {n k : Nat} {K : Fan.Vec T k → Prop} {f : Fan.Vec T k → T} (hf : Fan.Convex K f)
+  {w : Fan.Vec T n} {u : Fin n → Fan.Vec T k} (hw : ∀ (i : Fin n), 0 ≤ w i) (hu : ∀ (i : Fin n), w i ≠ 0 → K (u i)) :
+  Fan.Pack K f (Fan.total w) (Fan.mix w u) (Fan.pay w fun i => f (u i))
+'Fan.pack_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.jensen {T : Type} [Fan.Scalar T] {n k : Nat} {K : Fan.Vec T k → Prop} {f : Fan.Vec T k → T} (hf : Fan.Convex K f)
+  {w : Fan.Vec T n} {u : Fin n → Fan.Vec T k} (hw : ∀ (i : Fin n), 0 ≤ w i) (hu : ∀ (i : Fin n), w i ≠ 0 → K (u i)) :
+  (Fan.total w ≠ 0 → K (Fan.mean w u)) ∧
+    (∀ (l : Fin k), Fan.mix w u l = Fan.total w * Fan.mean w u l) ∧
+      Fan.total w * f (Fan.mean w u) ≤ Fan.pay w fun i => f (u i)
+'Fan.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.counts_nn {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) (j : Fin m) : 0 ≤ Fan.counts d j
+'Fan.counts_nn' does not depend on any axioms
+Fan.ray_le {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) {a b : S} (h : a ≤ b) (j : Fin m) :
+  d.ray a b j ≤ Fan.counts d j
+'Fan.ray_le' does not depend on any axioms
+Fan.ray_vanish {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) {a b : S} (h : a ≤ b)
+  {j : Fin m} (hc : Fan.counts d j = 0) : d.ray a b j = 0
+'Fan.ray_vanish' does not depend on any axioms
+Fan.constant_path {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k)
+  (hc : Fan.total (Fan.counts d) = 0) (a : S) : d.path a = d.path d.first
+'Fan.constant_path' depends on axioms: [propext, Quot.sound]
+Fan.fraction_nn {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) (j : Fin m) : 0 ≤ Fan.fraction d a b j
+'Fan.fraction_nn' does not depend on any axioms
+Fan.fraction_full {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (j : Fin m) : Fan.fraction d d.first d.last j = Fan.Scalar.unit
+'Fan.fraction_full' does not depend on any axioms
+Fan.fraction_sum {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b c : S}
+  (h : a ≤ b) (g : b ≤ c) (j : Fin m) : Fan.fraction d a c j = Fan.fraction d a b j + Fan.fraction d b c j
+'Fan.fraction_sum' depends on axioms: [propext, Quot.sound]
+Fan.fraction_recovers {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  {a b : S} (h : a ≤ b) (j : Fin m) : Fan.fraction d a b j * Fan.counts d j = d.ray a b j
+'Fan.fraction_recovers' does not depend on any axioms
+Fan.weight_nn {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) (i : Fin n) : 0 ≤ Fan.weight d a b i
+'Fan.weight_nn' does not depend on any axioms
+Fan.weight_full {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] :
+  Fan.weight d d.first d.last = d.mass
+'Fan.weight_full' depends on axioms: [propext, Quot.sound]
+Fan.weight_sum {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b c : S}
+  (h : a ≤ b) (g : b ≤ c) : Fan.weight d a c = fun i => Fan.weight d a b i + Fan.weight d b c i
+'Fan.weight_sum' depends on axioms: [propext, Quot.sound]
+Fan.projected_step {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) (l : Fin 2) : Fan.project d.P (Fan.mix (Fan.weight d a b) d.atom) l = Fan.mix (d.ray a b) d.dir l
+'Fan.projected_step' depends on axioms: [propext, Quot.sound]
+Fan.weight_same {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] (a : S)
+  (i : Fin n) : Fan.weight d a a i = 0
+'Fan.weight_same' depends on axioms: [propext, Quot.sound]
+Fan.endpoints {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] :
+  Fan.clock d d.first = 0 ∧
+    Fan.clock d d.last = Fan.total d.mass ∧ Fan.lift d d.first = d.start ∧ Fan.lift d d.last = d.goal
+'Fan.endpoints' depends on axioms: [propext, Quot.sound]
+Fan.clock_step {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) : Fan.clock d b = Fan.clock d a + Fan.tick d a b
+'Fan.clock_step' depends on axioms: [propext, Quot.sound]
+Fan.clock_monotone {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) : Fan.clock d a ≤ Fan.clock d b
+'Fan.clock_monotone' depends on axioms: [propext, Quot.sound]
+Fan.lift_step {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) (l : Fin k) : Fan.lift d b l = Fan.lift d a l + Fan.mix (Fan.weight d a b) d.atom l
+'Fan.lift_step' depends on axioms: [propext, Quot.sound]
+Fan.path_exact {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] (a : S) :
+  Fan.project d.P (Fan.lift d a) = d.path a
+'Fan.path_exact' depends on axioms: [propext, Quot.sound]
+Fan.idle {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S} (h : a ≤ b)
+  (he : Fan.clock d a = Fan.clock d b) (i : Fin n) : Fan.weight d a b i = 0
+'Fan.idle' depends on axioms: [propext, Quot.sound]
+Fan.flat_clock {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) (he : Fan.clock d a = Fan.clock d b) : Fan.lift d b = Fan.lift d a
+'Fan.flat_clock' depends on axioms: [propext, Quot.sound]
+Fan.strict_clock {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (moving : ∃ p, a ≤ p ∧ p ≤ b ∧ d.path p ≠ d.path a) : ¬Fan.clock d b ≤ Fan.clock d a
+'Fan.strict_clock' depends on axioms: [propext, Quot.sound]
+Fan.total_le {T : Type} [Fan.Scalar T] {n : Nat} {u v : Fan.Vec T n} (h : ∀ (i : Fin n), u i ≤ v i) :
+  Fan.total u ≤ Fan.total v
+'Fan.total_le' does not depend on any axioms
+Fan.tick_bound {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] (R : T)
+  (hR : ∀ (j : Fin m), Fan.counts d j ≤ R * Fan.total (d.L j)) {a b : S} (h : a ≤ b) :
+  Fan.total (d.ray a b) ≤ R * Fan.tick d a b
+'Fan.tick_bound' depends on axioms: [propext, Quot.sound]
+Fan.unused {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) (i : Fin n) (hz : d.mass i = 0) : Fan.weight d a b i = 0
+'Fan.unused' depends on axioms: [propext, Quot.sound]
+Fan.normalized {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] {a b : S}
+  (h : a ≤ b) (ht : Fan.clock d a ≠ Fan.clock d b) :
+  ∃ q,
+    (∀ (i : Fin n), 0 ≤ q i) ∧
+      Fan.total q = Fan.Scalar.unit ∧ (∀ (i : Fin n), d.mass i = 0 → q i = 0) ∧ Fan.mix q d.atom = Fan.velocity d a b
+'Fan.normalized' depends on axioms: [propext, Quot.sound]
+Fan.secant {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  {K : Fan.Vec T k → Prop} {f : Fan.Vec T k → T} (hf : Fan.Convex K f) (hu : ∀ (i : Fin n), d.mass i ≠ 0 → K (d.atom i))
+  {a b : S} (h : a ≤ b) :
+  (Fan.clock d a ≠ Fan.clock d b → K (Fan.velocity d a b)) ∧
+    (∀ (l : Fin k), Fan.lift d b l = Fan.lift d a l + Fan.tick d a b * Fan.velocity d a b l) ∧
+      Fan.chord d f a b ≤ Fan.pay (Fan.weight d a b) fun i => f (d.atom i)
+'Fan.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.partition_bound {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  {K : Fan.Vec T k → Prop} {f : Fan.Vec T k → T} (hf : Fan.Convex K f) (hu : ∀ (i : Fin n), d.mass i ≠ 0 → K (d.atom i))
+  {a b : S} {p : T} (hp : Fan.SumOn (Fan.chord d f) a b p) :
+  a ≤ b ∧ p ≤ Fan.pay (Fan.weight d a b) fun i => f (d.atom i)
+'Fan.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.all_budgets {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (K : Fan.Vec T k → Prop) (hu : ∀ (i : Fin n), d.mass i ≠ 0 → K (d.atom i)) (f : Fan.Vec T k → T) :
+  Fan.Convex K f → ∀ (p : T), Fan.SumOn (Fan.chord d f) d.first d.last p → p ≤ Fan.pay d.mass fun i => f (d.atom i)
+'Fan.all_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.spread_linear {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (hc : Fan.total (Fan.counts d) ≠ 0) (x y p : T) (u v : Fan.Vec T m) (j : Fin m) :
+  Fan.spread d (fun i => x * u i + y * v i) p j = x * Fan.spread d u 0 j + y * Fan.spread d v 0 j
+'Fan.spread_linear' depends on axioms: [propext]
+Fan.linear_pay {T : Type} [Fan.Scalar T] {n : Nat} (x y : T) (u v f : Fan.Vec T n) :
+  Fan.pay (fun i => x * u i + y * v i) f = x * Fan.pay u f + y * Fan.pay v f
+'Fan.linear_pay' depends on axioms: [propext, Quot.sound]
+Fan.sector_affine {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (hc : Fan.total (Fan.counts d) ≠ 0) (a b : S) (x y : T) (u v : Fan.Vec T m)
+  (h : ∀ (j : Fin m), d.ray a b j = x * u j + y * v j) :
+  Fan.tick d a b = x * Fan.total (Fan.sectorWeight d u) + y * Fan.total (Fan.sectorWeight d v) ∧
+    ∀ (l : Fin k),
+      Fan.mix (Fan.weight d a b) d.atom l =
+        x * Fan.mix (Fan.sectorWeight d u) d.atom l + y * Fan.mix (Fan.sectorWeight d v) d.atom l
+'Fan.sector_affine' depends on axioms: [propext, Quot.sound]
+Fan.one_segment {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (hc : Fan.total (Fan.counts d) = 0) (a b : S) : Fan.weight d a b = fun i => d.span a b * d.mass i
+'Fan.one_segment' depends on axioms: [propext, Quot.sound]
+Fan.pay_const {T : Type} [Fan.Scalar T] {n : Nat} (w : Fan.Vec T n) (c : T) : (Fan.pay w fun x => c) = Fan.total w * c
+'Fan.pay_const' depends on axioms: [propext, Quot.sound]
+Fan.row_price {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) (j : Fin m) (p : Fan.Vec T 2) :
+  (Fan.pay (d.L j) fun i => Fan.pay (Fan.project d.P (d.atom i)) p) = Fan.counts d j * Fan.pay (d.dir j) p
+'Fan.row_price' depends on axioms: [propext, Quot.sound]
+Fan.support_necessary {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k)
+  (p : Fin m → Fan.Vec T 2) (h : Fan.Vec T n)
+  (major : ∀ (j : Fin m) (i : Fin n), Fan.pay (Fan.project d.P (d.atom i)) (p j) ≤ h i) :
+  (Fan.pay (Fan.counts d) fun j => Fan.pay (d.dir j) (p j)) ≤ Fan.pay d.mass h
+'Fan.support_necessary' depends on axioms: [propext, Quot.sound]
+Fan.speed_limit {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T] (R : T)
+  (hd : ∀ (j : Fin m), Fan.pay (d.dir j) (d.dir j) = Fan.Scalar.unit)
+  (hv : ∀ (j : Fin m) (i : Fin n), Fan.pay (Fan.project d.P (d.atom i)) (d.dir j) ≤ R) {a b : S} (h : a ≤ b) :
+  Fan.total (d.ray a b) ≤ R * Fan.tick d a b
+'Fan.speed_limit' depends on axioms: [propext, Quot.sound]
+Fan.synthesis {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (safe : Fan.Vec T 2 → Prop) (hs : ∀ (a : S), safe (d.path a)) (K : Fan.Vec T k → Prop)
+  (hu : ∀ (i : Fin n), d.mass i ≠ 0 → K (d.atom i)) :
+  Fan.clock d d.first = 0 ∧
+    Fan.clock d d.last = Fan.total d.mass ∧
+      Fan.lift d d.first = d.start ∧
+        Fan.lift d d.last = d.goal ∧
+          (∀ (a : S), Fan.project d.P (Fan.lift d a) = d.path a ∧ safe (Fan.project d.P (Fan.lift d a))) ∧
+            (∀ (a b : S),
+                a ≤ b →
+                  Fan.clock d a ≤ Fan.clock d b ∧
+                    Fan.clock d b = Fan.clock d a + Fan.tick d a b ∧
+                      (Fan.clock d a = Fan.clock d b → Fan.lift d b = Fan.lift d a)) ∧
+              ∀ (f : Fan.Vec T k → T),
+                Fan.Convex K f →
+                  (∀ (a b : S),
+                      a ≤ b →
+                        (Fan.clock d a ≠ Fan.clock d b → K (Fan.velocity d a b)) ∧
+                          ∀ (l : Fin k), Fan.lift d b l = Fan.lift d a l + Fan.tick d a b * Fan.velocity d a b l) ∧
+                    ∀ (p : T), Fan.SumOn (Fan.chord d f) d.first d.last p → p ≤ Fan.pay d.mass fun i => f (d.atom i)
+'Fan.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.price_position {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) (w : Fan.Vec T n)
+  (p : Fan.Vec T 2) :
+  Fan.pay (Fan.project d.P (Fan.position d w)) p =
+    Fan.pay (Fan.project d.P d.start) p + Fan.pay w fun i => Fan.pay (Fan.project d.P (d.atom i)) p
+'Fan.price_position' depends on axioms: [propext, Quot.sound]
+Fan.sorted_prefix {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (neg : ∀ (a b c : T), a ≤ 0 → b ≤ c → a * c ≤ a * b) (s : S) (p : Fan.Vec T 2) (q : Fan.Vec T n)
+  (signs :
+    ∀ (i : Fin n),
+      0 ≤ Fan.pay (Fan.project d.P (d.atom i)) p ∧ Fan.weight d d.first s i ≤ q i ∨
+        Fan.pay (Fan.project d.P (d.atom i)) p ≤ 0 ∧ q i ≤ Fan.weight d d.first s i) :
+  Fan.pay (d.path s) p ≤ Fan.pay (Fan.project d.P (Fan.position d q)) p
+'Fan.sorted_prefix' depends on axioms: [propext, Quot.sound]
+Fan.select_clock {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (covers : ∀ (t : T), 0 ≤ t → t ≤ Fan.total d.mass → ∃ a, Fan.clock d a = t) : ∃ s, Fan.Selects d s
+'Fan.select_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan.selected_order {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (order : ∀ (a b : S), a ≤ b ∨ b ≤ a) {s : T → S} (hs : Fan.Selects d s) {a b : T} (ha : 0 ≤ a) (hab : a ≤ b)
+  (hb : b ≤ Fan.total d.mass) : s a ≤ s b
+'Fan.selected_order' depends on axioms: [propext, Quot.sound]
+Fan.partition_order {T : Type} [Fan.Scalar T] {g : T → T → T} {a b p : T} (h : Fan.SumOn g a b p) : a ≤ b
+'Fan.partition_order' does not depend on any axioms
+Fan.pullback {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (order : ∀ (a b : S), a ≤ b ∨ b ≤ a) {s : T → S} (hs : Fan.Selects d s) {f : Fan.Vec T k → T} {a b p : T}
+  (hp : Fan.SumOn (fun t u => Fan.chord d f (s t) (s u)) a b p) (ha : 0 ≤ a) (hb : b ≤ Fan.total d.mass) :
+  Fan.SumOn (Fan.chord d f) (s a) (s b) p
+'Fan.pullback' depends on axioms: [propext, Quot.sound]
+Fan.retime {T S : Type} [Fan.Scalar T] {n m k : Nat} [LE S] (d : Fan.Data S T m n k) [DecidableEq T]
+  (order : ∀ (a b : S), a ≤ b ∨ b ≤ a) (covers : ∀ (t : T), 0 ≤ t → t ≤ Fan.total d.mass → ∃ a, Fan.clock d a = t)
+  (K : Fan.Vec T k → Prop) (hu : ∀ (i : Fin n), d.mass i ≠ 0 → K (d.atom i)) :
+  ∃ s,
+    Fan.Selects d s ∧
+      Fan.lift d (s 0) = d.start ∧
+        Fan.lift d (s (Fan.total d.mass)) = d.goal ∧
+          (∀ (a b : T), 0 ≤ a → a ≤ b → b ≤ Fan.total d.mass → s a ≤ s b ∧ b = a + Fan.tick d (s a) (s b)) ∧
+            ∀ (f : Fan.Vec T k → T),
+              Fan.Convex K f →
+                ∀ (p : T),
+                  Fan.SumOn (fun a b => Fan.chord d f (s a) (s b)) 0 (Fan.total d.mass) p →
+                    p ≤ Fan.pay d.mass fun i => f (d.atom i)
+'Fan.retime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cut.zero_add {T : Type} [Cut.Scalar T] (a : T) : 0 + a = a
+'Cut.zero_add' does not depend on any axioms
+Cut.zero_mul {T : Type} [Cut.Scalar T] (a : T) : 0 * a = 0
+'Cut.zero_mul' does not depend on any axioms
+Cut.one_mul {T : Type} [Cut.Scalar T] (a : T) : Cut.Scalar.unit * a = a
+'Cut.one_mul' does not depend on any axioms
+Cut.swap {T : Type} [Cut.Scalar T] (a b c : T) : a * (b * c) = b * (a * c)
+'Cut.swap' does not depend on any axioms
+Cut.four {T : Type} [Cut.Scalar T] (a b c d : T) : a + b + (c + d) = a + c + (b + d)
+'Cut.four' does not depend on any axioms
+Cut.nn_sum {T : Type} [Cut.Scalar T] {a b : T} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b
+'Cut.nn_sum' does not depend on any axioms
+Cut.nn_product {T : Type} [Cut.Scalar T] {a b : T} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b
+'Cut.nn_product' does not depend on any axioms
+Cut.cancel_left {T : Type} [Cut.Scalar T] {a b c : T} (h : a + b ≤ a + c) : b ≤ c
+'Cut.cancel_left' does not depend on any axioms
+Cut.nn_diff {T : Type} [Cut.Scalar T] {a b : T} (h : a ≤ b) : 0 ≤ b - a
+'Cut.nn_diff' does not depend on any axioms
+Cut.allocation_empty {T : Type} [Cut.Scalar T] (l : List (Cut.Atom T)) : Cut.Allocation l 0 0
+'Cut.allocation_empty' does not depend on any axioms
+Cut.feasible {T : Type} [Cut.Scalar T] {a b w v : T} {l : List (Cut.Atom T)} (h : Cut.Plan a b l w v) :
+  Cut.Allocation l w v
+'Cut.feasible' does not depend on any axioms
+Cut.amount_cons {T : Type} [Cut.Scalar T] (x : Cut.Atom T) (l : List (Cut.Atom T)) :
+  Cut.amount (x :: l) = x.w + Cut.amount l
+'Cut.amount_cons' does not depend on any axioms
+Cut.value_cons {T : Type} [Cut.Scalar T] (x : Cut.Atom T) (l : List (Cut.Atom T)) :
+  Cut.value (x :: l) = x.v + Cut.value l
+'Cut.value_cons' does not depend on any axioms
+Cut.good_tail {T : Type} [Cut.Scalar T] {x : Cut.Atom T} {l : List (Cut.Atom T)} (h : Cut.Good (x :: l)) : Cut.Good l
+'Cut.good_tail' does not depend on any axioms
+Cut.amount_nn {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hg : Cut.Good l) : 0 ≤ Cut.amount l
+'Cut.amount_nn' depends on axioms: [propext]
+Cut.amount_bounds {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} {w v : T} (hg : Cut.Good l)
+  (h : Cut.Allocation l w v) : 0 ≤ w ∧ w ≤ Cut.amount l
+'Cut.amount_bounds' depends on axioms: [propext]
+Cut.weights_zero {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hg : Cut.Good l) (h : Cut.amount l = 0)
+  (x : Cut.Atom T) : x ∈ l → x.w = 0
+'Cut.weights_zero' depends on axioms: [propext, Quot.sound]
+Cut.zero_plan {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hs : List.Pairwise Cut.Before l)
+  (hz : ∀ (x : Cut.Atom T), x ∈ l → x.w = 0) : ∃ v, Cut.Plan Cut.Scalar.unit 0 l 0 v
+'Cut.zero_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cut.fill {T : Type} [Cut.Scalar T] {w x : T} (h0 : 0 ≤ w) (hw : w ≤ x) (hne : x ≠ 0) : ∃ r, Cut.Fraction r ∧ r * x = w
+'Cut.fill' does not depend on any axioms
+Cut.positive_plan {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hg : Cut.Good l) (hs : List.Pairwise Cut.Before l)
+  (hn : Cut.amount l ≠ 0) {w : T} (h0 : 0 ≤ w) (hw : w ≤ Cut.amount l) :
+  ∃ p, p ∈ l ∧ p.w ≠ 0 ∧ ∃ v, Cut.Plan p.w p.v l w v
+'Cut.positive_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cut.threshold {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hg : Cut.Good l) (hs : List.Pairwise Cut.Before l)
+  {w : T} (h0 : 0 ≤ w) (hw : w ≤ Cut.amount l) : ∃ a b v, 0 ≤ a ∧ a ≠ 0 ∧ Cut.Plan a b l w v
+'Cut.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cut.combine {T : Type} [Cut.Scalar T] {a b w v t z w' v' t' z' : T} (h : Cut.Dominates a b w v t z)
+  (g : Cut.Dominates a b w' v' t' z') : Cut.Dominates a b (w + w') (v + v') (t + t') (z + z')
+'Cut.combine' does not depend on any axioms
+Cut.proportion {T : Type} [Cut.Scalar T] {r x y : T} (hr : Cut.Fraction r) (h : x ≤ y) : r * y + x ≤ y + r * x
+'Cut.proportion' does not depend on any axioms
+Cut.omit_bound {T : Type} [Cut.Scalar T] {a b w v : T} {l : List (Cut.Atom T)} (h : Cut.Allocation l w v)
+  (hs : ∀ (x : Cut.Atom T), x ∈ l → a * x.v ≤ b * x.w) : a * v ≤ b * w
+'Cut.omit_bound' depends on axioms: [propext]
+Cut.support {T : Type} [Cut.Scalar T] {a b w v t z : T} {l : List (Cut.Atom T)} (h : Cut.Plan a b l w v)
+  (g : Cut.Allocation l t z) : Cut.Dominates a b w v t z
+'Cut.support' depends on axioms: [propext]
+Cut.optimum {T : Type} [Cut.Scalar T] {a b w v z : T} {l : List (Cut.Atom T)} (ha : 0 ≤ a) (hne : a ≠ 0)
+  (h : Cut.Plan a b l w v) (g : Cut.Allocation l w z) : z ≤ v
+'Cut.optimum' depends on axioms: [propext]
+Cut.shape {T : Type} [Cut.Scalar T] {a b w v : T} {l : List (Cut.Atom T)} (h : Cut.Plan a b l w v) : Cut.Single l w v
+'Cut.shape' does not depend on any axioms
+Cut.one_cut {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hg : Cut.Good l) (hs : List.Pairwise Cut.Before l)
+  {w : T} (h0 : 0 ≤ w) (hw : w ≤ Cut.amount l) :
+  ∃ v,
+    Cut.Single l w v ∧
+      Cut.Allocation l w v ∧
+        (∀ (z : T), Cut.Allocation l w z → z ≤ v) ∧
+          ∃ a b, 0 ≤ a ∧ a ≠ 0 ∧ Cut.Plan a b l w v ∧ ∀ (t z : T), Cut.Allocation l t z → a * z + b * w ≤ a * v + b * t
+'Cut.one_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cut.compress {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hg : Cut.Good l) (hs : List.Pairwise Cut.Before l)
+  {w u : T} (old : Cut.Allocation l w u) :
+  ∃ v,
+    Cut.Single l w v ∧ Cut.Allocation l w v ∧ u ≤ v ∧ ∀ (a b c : T), 0 ≤ b → c + (a * w + b * u) ≤ c + (a * w + b * v)
+'Cut.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cut.book_nil {T : Type} [Cut.Scalar T] (g : Cut.Atom T → T) : Cut.book g [] = 0
+'Cut.book_nil' does not depend on any axioms
+Cut.book_cons {T : Type} [Cut.Scalar T] (g : Cut.Atom T → T) (x : Cut.Atom T) (r : T) (l : List (Cut.Piece T)) :
+  Cut.book g ((x, r) :: l) = r * g x + Cut.book g l
+'Cut.book_cons' does not depend on any axioms
+Cut.full_cons {T : Type} [Cut.Scalar T] (x : Cut.Atom T) (l : List (Cut.Atom T)) :
+  Cut.full (x :: l) = (x, Cut.Scalar.unit) :: Cut.full l
+'Cut.full_cons' does not depend on any axioms
+Cut.full_append {T : Type} [Cut.Scalar T] (u p : List (Cut.Atom T)) : Cut.full (u ++ p) = Cut.full u ++ Cut.full p
+'Cut.full_append' depends on axioms: [propext]
+Cut.book_append {T : Type} [Cut.Scalar T] (g : Cut.Atom T → T) (l p : List (Cut.Piece T)) :
+  Cut.book g (l ++ p) = Cut.book g l + Cut.book g p
+'Cut.book_append' does not depend on any axioms
+Cut.book_reverse {T : Type} [Cut.Scalar T] (g : Cut.Atom T → T) (l : List (Cut.Piece T)) :
+  Cut.book g l.reverse = Cut.book g l
+'Cut.book_reverse' depends on axioms: [propext]
+Cut.book_data {T : Type} [Cut.Scalar T] (l : List (Cut.Atom T)) :
+  Cut.book Cut.Atom.w (Cut.full l) = Cut.amount l ∧ Cut.book Cut.Atom.v (Cut.full l) = Cut.value l
+'Cut.book_data' does not depend on any axioms
+Cut.split_exists {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} {w v : T} (h : Cut.Single l w v) :
+  ∃ a b, Cut.Split l a b ∧ Cut.book Cut.Atom.w a = w ∧ Cut.book Cut.Atom.v a = v
+'Cut.split_exists' does not depend on any axioms
+Cut.complement {T : Type} [Cut.Scalar T] {r : T} (h : Cut.Fraction r) : Cut.Fraction (Cut.Scalar.unit - r)
+'Cut.complement' does not depend on any axioms
+Cut.full_ok {T : Type} [Cut.Scalar T] (l : List (Cut.Atom T)) (p : Cut.Piece T) : p ∈ Cut.full l → Cut.Fraction p.snd
+'Cut.full_ok' depends on axioms: [propext, Quot.sound]
+Cut.split_ok {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} {a b : List (Cut.Piece T)} (h : Cut.Split l a b) :
+  (∀ (p : Cut.Piece T), p ∈ a → Cut.Fraction p.snd) ∧ ∀ (p : Cut.Piece T), p ∈ b → Cut.Fraction p.snd
+'Cut.split_ok' depends on axioms: [propext, Quot.sound]
+Cut.split_bill {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} {a b : List (Cut.Piece T)} (h : Cut.Split l a b)
+  (g : Cut.Atom T → T) : Cut.book g a + Cut.book g b = Cut.book g (Cut.full l)
+'Cut.split_bill' depends on axioms: [propext]
+Cut.execute {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} {a b : List (Cut.Piece T)} (h : Cut.Split l a b)
+  (middle : List (Cut.Atom T)) :
+  (∀ (p : Cut.Piece T), p ∈ Cut.schedule a b middle → Cut.Fraction p.snd) ∧
+    (Cut.schedule a b middle).length ≤ l.length + middle.length + 1 ∧
+      ∀ (g : Cut.Atom T → T), Cut.book g (Cut.schedule a b middle) = Cut.book g (Cut.full (l ++ middle))
+'Cut.execute' depends on axioms: [propext, Quot.sound]
+Cut.one_cut_schedule {T : Type} [Cut.Scalar T] {l : List (Cut.Atom T)} (hg : Cut.Good l)
+  (hs : List.Pairwise Cut.Before l) {w u : T} (old : Cut.Allocation l w u) (middle : List (Cut.Atom T)) :
+  ∃ a b,
+    Cut.Split l a b ∧
+      Cut.book Cut.Atom.w a = w ∧
+        (∀ (z : T), Cut.Allocation l w z → z ≤ Cut.book Cut.Atom.v a) ∧
+          (∀ (i j c : T), 0 ≤ j → c + (i * w + j * u) ≤ c + (i * w + j * Cut.book Cut.Atom.v a)) ∧
+            (∀ (p : Cut.Piece T), p ∈ Cut.schedule a b middle → Cut.Fraction p.snd) ∧
+              (Cut.schedule a b middle).length ≤ l.length + middle.length + 1 ∧
+                ∀ (g : Cut.Atom T → T), Cut.book g (Cut.schedule a b middle) = Cut.book g (Cut.full (l ++ middle))
+'Cut.one_cut_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Locks.left_of {T : Type} (C : Locks.Clock T) (a b : T) (no : ¬C.lt a b) : b = a ∨ C.lt b a
+'Locks.left_of' does not depend on any axioms
+Locks.separates_spans {T D : Type} (C : Locks.Clock T) (occ : D → T → Prop) (h : Locks.Local C occ) {d e : D}
+  (ne : d ≠ e) {a b x y : T} (ha : occ d a) (hb : occ d b) (hy : occ e y) (_hax : C.lt a x) (hxb : C.lt x b)
+  (hyx : C.lt y x) : C.lt y a
+'Locks.separates_spans' does not depend on any axioms
+Locks.unique_split {T D : Type} (C : Locks.Clock T) (occ : D → T → Prop) (h : Locks.Local C occ) {d e : D} {x : T}
+  (hd : Locks.Split C occ d x) (he : Locks.Split C occ e x) : d = e
+'Locks.unique_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Locks.has_cut {T D : Type} (C : Locks.Clock T) (occ : D → T → Prop) (d : D) (h : Locks.Multiple occ d) :
+  ∃ i, Locks.Split C occ d (C.dense i)
+'Locks.has_cut' does not depend on any axioms
+Locks.countable_multiple {T D : Type} (C : Locks.Clock T) (occ : D → T → Prop) (h : Locks.Local C occ) :
+  ∃ code, ∀ (d e : { d // Locks.Multiple occ d }), code d = code e → d = e
+'Locks.countable_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Locks.command_factors {T D U : Type} (C : Locks.Clock T) (occ : D → T → Prop) (h : Locks.Local C occ) (u : T → U)
+  (base : U) : ∃ F exceptions, ∀ (d : D) (t : T), occ d t → u t = F d ∨ ∃ i, exceptions i = some d
+'Locks.command_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balance.exchange {T : Type} [Balance.Value T] (a b c d : T) : a + b + (c + d) = a + c + (b + d)
+'Balance.exchange' does not depend on any axioms
+Balance.step {T : Type} [Balance.Value T] (a b c d : T) : a - b + (b - c) + (d + c) = a + d
+'Balance.step' does not depend on any axioms
+Balance.decompose {T X : Type} [Balance.Value T] (l : List (Balance.Leg X T)) (x : X) :
+  Balance.defects x l + Balance.jumps l = Balance.cost l + Balance.active l x
+'Balance.decompose' does not depend on any axioms
+Balance.at_endpoints {T X : Type} [Balance.Value T] (l : List (Balance.Leg X T)) (x : X) (h : Balance.active l x = 0) :
+  Balance.cost l = Balance.defects x l + Balance.jumps l
+'Balance.at_endpoints' does not depend on any axioms
+Balance.sub_nn {T : Type} [Balance.Value T] {a b : T} (h : b ≤ a) : 0 ≤ a - b
+'Balance.sub_nn' does not depend on any axioms
+Balance.add_nn {T : Type} [Balance.Value T] {a b : T} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b
+'Balance.add_nn' does not depend on any axioms
+Balance.nonnegative {T X : Type} [Balance.Value T] (l : List (Balance.Leg X T)) (x : X) (h : Balance.Valid x l) :
+  0 ≤ Balance.defects x l ∧ 0 ≤ Balance.jumps l
+'Balance.nonnegative' does not depend on any axioms
+Balance.control {T X : Type} [Balance.Value T] (l : List (Balance.Leg X T)) (x : X) (h : Balance.Valid x l)
+  (e : Balance.active l x = 0) :
+  0 ≤ Balance.cost l ∧ Balance.defects x l ≤ Balance.cost l ∧ Balance.jumps l ≤ Balance.cost l
+'Balance.control' does not depend on any axioms
+Balance.localized {T X : Type} [Balance.Value T] {I : Type} (legs : I → List (Balance.Leg X T)) (x : X) (d : T)
+  (v : ∀ (i : I), Balance.Valid x (legs i)) (e : ∀ (i : I), Balance.active (legs i) x = 0)
+  (tight : ∀ (a : T), (∀ (i : I), a ≤ Balance.cost (legs i)) → a ≤ 0) (pos : 0 ≤ d)
+  (lb : ∀ (i : I), d ≤ Balance.defects x (legs i) ∨ d ≤ Balance.jumps (legs i)) : d = 0
+'Balance.localized' does not depend on any axioms
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Replay 402 safe declarations including 225 theorems, merged 0 repeated theorems with same type and value, skipped 0 unsafe/partial entries.
+PASS fresh kernel replay with Std as base
+PASS 4 modules and 129 named theorem audits

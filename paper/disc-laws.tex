@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=24mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{00695C}
+\definecolor{amber}{HTML}{A6441F}
+\hypersetup{urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Xiaobing Ma and Kezhuo Yang},pdftitle={Exact velocity distributions for two discs avoiding collision}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact velocity distributions for two discs}
+\fancyhead[R]{\small\color{ink}X. Ma and K. Yang}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sph}{\mathbb S^1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\dom}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\art}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Exact velocity distributions for two discs avoiding collision}
+\author{Xiaobing Ma \and Kezhuo Yang}
+\date{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Exact velocity distributions for two discs\\[3pt]avoiding collision\par}
+\vspace{13pt}
+\begin{minipage}[t]{.48\linewidth}\centering
+{\large Xiaobing Ma}\\[2pt]
+{\small South China University of Technology}\\
+{\footnotesize\href{https://orcid.org/0009-0009-4551-1916}{0009-0009-4551-1916}}
+\end{minipage}%
+\begin{minipage}[t]{.5\linewidth}\centering
+{\large Kezhuo Yang}\\[2pt]
+{\small Shanghai Jiao Tong University}\\
+{\footnotesize\href{https://orcid.org/0009-0008-8261-0596}{0009-0008-8261-0596}}
+\end{minipage}
+\end{center}
+\begin{abstract}
+We prescribe the total time spent at each joint velocity of two labelled discs and ask whether the commands can be reordered to avoid collision. Sorting the relative velocities and adding a closing edge gives a planar convex body. A translation test on this body characterizes feasibility under averaging. Exact execution requires one further condition. At the contact directions forced by every feasible placement on a chosen side, the relative direction must determine the joint velocity almost everywhere outside the direction atoms. For a finite menu of $N$ commands the condition is automatic. One cut in a circular ordering suffices, and $N+1$ constant runs are sometimes necessary for every $N\ge3$. For continuous distributions, every finite family of continuous velocity integrals can be matched even when the entire distribution cannot. We extend the criterion to a single planar convex exclusion and characterize the bodies for which averaging can always be removed.
+\end{abstract}
+
+\section{The scheduling question}
+
+Suppose the controller of two disc-shaped robots records the cumulative time at each pair of velocities but loses the order of the commands. Can the recorded commands be scheduled to exchange the robots' positions without a collision? Even for three commands, a feasible schedule may have to use one command twice, with its duration split in a unique ratio.
+
+Let $X=(A,B)$ denote the two centres, with prescribed endpoints $X_0,X_1$. Write $r=PX=B-A$ in physical coordinates. The forbidden set for $r$ is the interior of a closed disc $\D$ of radius $\delta>0$ centred at zero. Both endpoints are legal. We allow contact, pauses and instantaneous switching. Let $\mu$ be a finite positive Borel measure with compact support in joint velocity space, of mass $H$ and first moment
+\[
+                         \int u\dd\mu(u)=X_1-X_0 .
+\]
+An \emph{exact} realization is a Lipschitz motion on $[0,H]$ with the given endpoints that stays legal and satisfies $(\dot X)_\#\law^1=\mu$, where $\law^1$ denotes time measure. A \emph{relaxed} realization instead requires velocities in the convex hull of the support and
+\begin{equation}\label{eq:budget}
+                 \int_0^H f(\dot X(t))\dd t\le\int f(u)\dd\mu(u)
+\end{equation}
+for every continuous convex function on that hull. Zero mass just permits the constant motion. We always prescribe a distribution of joint velocities, not a pair of independent marginal histograms.
+
+\paragraph{Context.}
+Abrahamsen and Halperin \cite[pp.~10:5--10:6]{AH} ask for optimal two-disc motions under three objectives. The question here retains their collision geometry and asks for feasibility under a prescribed velocity law. Relative tangent paths occur in the energy and length problems of Hu, Prandini and Sastry \cite{HPS} and Kirkpatrick and Liu \cite{KL,KL2}. Neither optimal length alone nor shortest time specifies the entire law.
+
+The geometry of the relaxed test has direct precedents. Length measures determine convex curves up to translation \cite[Thm.~3.2]{CP}. F\'ary and Makai \cite[Remark~1 and Lemma~2]{FM} discuss containment via perimeter comparisons. Lutwak's simplex test \cite[Cor.~3]{L} gives the three-form comparison here by symmetry of planar mixed area and a rotation. See also \cite[\S4.3]{Ku} for linear majorization and \cite{RS} for planar Minkowski decomposition. Closing an open polygonal path and sorting its edges occurs also in \cite[Appendix, Prop.~2]{Vy}. Neither the three-form reduction nor angular sorting alone is claimed as a new convex-geometric theorem.
+
+For a prescribed projected path, support comparisons give moment-preserving allocations via \cite[Thm.~5.2]{CGK} and \cite[Thm.~1.5]{ST}. On a discrete planar fan the map from support numbers to edge lengths is also classical \cite[Eq.~(7)]{Iz}. These tools allow averaging. In the finite scheduling problem the prescribed times are a real-valued Parikh image in the terminology of constant-rate multi-mode systems \cite[Props.~10, 13, 14]{BOS}. The cited single-region results concern motion \emph{inside} a convex polyhedron. Here the safe region is the exterior of a convex obstacle including its boundary. Relaxation gaps for state constraints also occur in optimal control \cite{AKR}.
+
+We address how to preserve the entire joint law after removing the closing edge and imposing the two fixed endpoints. Sections~\ref{sec:gaps}--\ref{sec:execute} prove the criterion. Section~\ref{sec:purify} separates prescription of the full law from finitely many statistics. Section~\ref{sec:body} classifies planar convex exclusions. Sections~\ref{sec:finite}--\ref{sec:goals} give the sharp schedule bound and applications to the robots.
+
+\section{The criterion}\label{sec:test}
+If the relative chord $[r_0,r_1]$ avoids the open disc, every law with the correct moment is exact. Choose a supporting half-plane of the disc containing the chord. Execute the commands with nonnegative outward normal velocity first and the others last. The signed distance from the line never falls below the lesser endpoint value. We use the elementary fact that every finite Borel law in Euclidean space can be run on a time interval of the same mass, by a measurable parametrization. Splitting refers to splitting a measure, including its atoms if needed.
+
+Suppose henceforth the chord is blocked. Choose planar coordinates with $r_0=(0,0)$ and $r_1=(d,0)$, $d>0$, and write $o$ for the transformed disc centre. On velocities $P$ now denotes the linear projection followed by the orthogonal coordinate change. Try each choice of sign of the vertical coordinate separately, transforming \emph{both} positions and velocities. Write $D=(d,0)$ and let $J$ rotate by $\pi/2$ counterclockwise. Define
+\[
+       T=\operatorname{conv}\big(\{r_0,r_1\}\cup(\D\cap\{y\le0\})\big).
+\]
+Its lower boundary $\gamma$ proceeds from $r_0$ to $r_1$ by an incoming tangent, a counterclockwise arc and an outgoing tangent, with zero-length legs permitted. Its closing edge is $-D$. For unit normals $n$ use $v=Jn$ as the oriented tangent. The arc has a lifted open interval of normals $I$ of length in $(0,2\pi)$. The open chord meets the open disc, so no supporting half-plane on the exterior side contains both endpoints. This gives the two tangent routes and puts the chosen arc in the lower half-plane. Equivalently, taking the convex hull of the lower circular segment with both endpoints replaces precisely its visible end portions by tangents.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.34,font=\small,>=stealth]
+\fill[black!5] (0,0) circle (1);
+\draw[black!40,thin] (0,0) circle (1);
+\fill[teal!10] (-2,0)--(-.5,-.866025) arc(240:300:1)--(2,0)--cycle;
+\draw[ink,thin,dashed] (-2,0)--(2,0);
+\draw[teal,very thick] (-2,0)--(-.5,-.866025) arc(240:300:1)--(2,0);
+\draw[black!55] (-.5,-.866025)--(0,0)--(.5,-.866025);
+\draw[teal,->,thick] (-1.5,-.288675)--(-1.05,-.548483);
+\draw[teal,->,thick] (.9,-.635085)--(1.35,-.375278);
+\fill[ink] (0,0) circle(1pt) node[above] {$o$};
+\fill[ink] (-2,0) circle(1.25pt) node[above] {$r_0$};
+\fill[ink] (2,0) circle(1.25pt) node[above] {$r_1$};
+\node at (0,-.42) {$T$};
+\node[teal] at (0,-1.25) {$\gamma$};
+\begin{scope}[xshift=5.2cm]
+\fill[black!5] (-2.3,0)--(-.72,-1.22)--(.72,-1.22)--(2.3,0)--cycle;
+\fill[teal!12] (-2,0)--(-.5,-.866025) arc(240:300:1)--(2,0)--cycle;
+\draw[teal,thick] (-2,0)--(-.5,-.866025) arc(240:300:1)--(2,0);
+\draw[ink,thick] (-2.3,0)--(-.72,-1.22)--(.72,-1.22)--(2.3,0)--cycle;
+\draw[ink,->,thick] (2,0)--(-.32,0);
+\draw[ink,->,thick] (-2.3,0)--(-1.51,-.61);
+\draw[ink,->,thick] (-.72,-1.22)--(.25,-1.22);
+\draw[ink,->,thick] (.72,-1.22)--(1.51,-.61);
+\node[above] at (0,0) {$-D$};
+\node at (0,-.45) {$T$};
+\node[ink] at (1.35,-1.16) {$W$};
+\end{scope}
+\end{tikzpicture}
+\caption{The lower tangent route and its convex hull $T$ (left). The sorted budget polygon $W$ contains $T$ in the placement shown (right). Only the central part of the top edge is the artificial closing displacement.}
+\label{fig:budget}
+\end{figure}
+
+\paragraph{Sorting the budget.}
+Put $z=Pu$. At $z\ne0$ define $n(u)=-Jz/|z|$. The weighted distribution of directions and its closure are
+\begin{equation}\label{eq:sigma}
+   \sigma=n_\#(|z|\mu),\qquad
+   \bar\sigma=\sigma+d\,\delta_{JD/d}.
+\end{equation}
+The omitted velocities with $z=0$ have no weight here. The last atom gives a closing displacement $-D$. Thus $\int n\dd\bar\sigma=0$. Let $W$ be the convex body, unique up to translation, whose boundary length at outward normals is $\bar\sigma$. It can be obtained by traversing increments $Jn\dd\bar\sigma(n)$ in angular order, tracing a straight edge at each atom. For a measure on two antipodal directions use a doubly traced segment. For a finite law just sort the vectors $\lambda_i Pu_i$ and $-D$ by angle and join them head to tail, where $\lambda_i$ are the command durations.
+
+For a convex set $C$ write $h_C(n)=\max_{x\in C}n\cdot x$. Form the translation set and the forced normals
+\begin{equation}\label{eq:slack}
+ \begin{split}
+    \dom &=\{w:T+w\subset W\},\\
+    E&=\{n\in I:h_T(n)+n\cdot w=h_W(n)\text{ for every }w\in\dom\}.
+ \end{split}
+\end{equation}
+Only use $E$ when $\dom$ is nonempty. Remove all atoms of $\sigma$ from $E$ to get $E_0$. Disintegrate the weighted law as
+\[
+        |Pu|\dd\mu(u)=\int_{\sph} K_n(\dd u)\dd\sigma(n).
+\]
+Thus $K_n$ is a conditional probability of the \emph{whole} joint velocity at a relative direction. It is concentrated on $n(u)=n$ at almost every direction.
+
+\begin{thm}[Exact versus relaxed realization]\label{thm:exact}
+For a blocked chord, a relaxed realization exists if and only if $\dom$ is nonempty for at least one choice of side. An exact realization exists if and only if for some one side
+\begin{equation}\label{eq:criterion}
+ \dom\ne\varnothing\quad\text{and}\quad
+ K_n\ \text{is a point mass for $\sigma$-almost every }n\in E_0 .
+\end{equation}
+If the projected directions are countable, the extra condition is vacuous. For a relaxed feasible menu of $N$ distinct commands of positive duration, $N+1$ constant runs suffice and the bound is sharp for every $N\ge3$.
+\end{thm}
+Here and below, statements about almost every direction use the indicated measure, which need not have a density. In particular, a test confined to open intervals of exact contact would require justification. The proofs work with the full set $E$.
+
+\section{Support inequalities and crossing times}\label{sec:gaps}
+A polygonal test is a function $h(z)=\max_j p_j\cdot z$ for a finite list of vectors. Write $n(\theta)=(\cos\theta,\sin\theta)$ and $v(\theta)=Jn(\theta)$. As $\theta$ increases, the active vector can change at finitely many directions. At a change with normal $n$, the active vector before the change minus that after it is $b_n n$ with $b_n>0$. This follows by differentiating $p\cdot v(\theta)$ at the tie. Let $\kappa_h=\sum b_n\delta_n$. This measure is balanced, meaning $\sum b_n n=0$. Conversely every balanced, nonnegative finite list of weights on the circle arises this way. Join the edges $-b_n n$ in increasing angular order to obtain the polygon of active vectors. Include the two-edge segment case.
+
+\begin{lem}[Planar comparison]\label{lem:comparison}
+For a side, define $g=h_W-h_T$ and
+\[
+      \Delta(h)=\int h(Pu)\dd\mu(u)-\int_\gamma h(\dd r).
+\]
+Here the second integral uses the arclength tangent. Then
+\begin{equation}\label{eq:gap}
+                \Delta(h)=\int g\dd\kappa_h .
+\end{equation}
+The condition $\dom\ne\varnothing$ is equivalent to $\Delta(h)\ge0$ for all tests $h(z)=\max(0,a\cdot z,b\cdot z)$.
+\end{lem}
+\begin{proof}
+Along any counterclockwise convex boundary, integrate each active vector against displacement up to the next change. Telescoping gives the sum of $b_n h_C(n)$ over the switches for a body $C$, since at the switch the position lies in the supporting face with normal $n$. On a face at a tie either vector has the same integral. This also proves the formula for a segment by a limit or direct calculation. Apply it to $W$ and $T$ and cancel the common closing edge. This proves \eqref{eq:gap}. In mixed-area notation, for $h=h_Q$ the gap is $2(V(-JQ,W)-V(-JQ,T))$, because $h_Q(Jn)=h_{-JQ}(n)$. Thus for full-dimensional bodies one can equally apply the triangle case of \cite[Cor.~3]{L}. A feasible translate gives nonnegativity by balance.
+
+Conversely the translation constraints are $n\cdot w\le g(n)$. If infeasible, finitely many already fail, since the four coordinate directions first bound the search to a compact box or give a contradiction. By Helly's theorem in the plane at most three suffice. The finite Farkas alternative gives nonnegative balanced weights on those normals with strictly negative weighted sum of $g$. They give a test with at most three forms. Subtracting one form does not change the gap because the two displacements agree.
+\end{proof}
+
+The next identity also specifies \emph{where in time} a nearly tight test restricts the motion. This information is lost on retaining only \eqref{eq:gap}.
+
+\begin{lem}[Ordered crossings]\label{lem:cross}
+For any legal motion with blocked chord there is one orientation of coordinates and a strictly increasing choice $\tau(\theta)$ of times on the lifted arc $I$ such that
+\[
+             r(\tau(\theta))=o+R(\theta)n(\theta),\qquad R(\theta)\ge\delta.
+\]
+For every polygonal test list the changes inside $I$ at $\theta_1<\cdots<\theta_k$. Write $\tau_j=\tau(\theta_j)$, $\tau_0=0$, $\tau_{k+1}=H$. Let $p_j$ be the active vector in the corresponding open angular interval, indexed from zero. Then
+\begin{equation}\label{eq:timegap}
+\begin{aligned}
+ \int_0^H h(\dot r)\dd t-\int_\gamma h(\dd r)
+   &=\sum_{j=0}^k\int_{\tau_j}^{\tau_{j+1}}
+             [h(\dot r)-p_j\cdot\dot r]\dd t\\
+   &\quad+\sum_{j=1}^k b_{n(\theta_j)}(R(\theta_j)-\delta).
+\end{aligned}
+\end{equation}
+All terms on the right are nonnegative.
+\end{lem}
+\begin{proof}
+Lift the polar angle of $r-o$ continuously from the start. The two endpoint angles are distinct modulo $2\pi$ because the chord is blocked. Choose the orientation in which the lift has a positive total increment. The first positive route to the goal ray is below the directed horizontal chord: the outward normal of the incoming tangent has the goal strictly in its inner half-plane, so that leg points downwards. More explicitly, if the initial and final angles on this first turn are $\beta_0<\beta_1<\beta_0+2\pi$, the desired arc has endpoints $\beta_0+\arccos(\delta/|r_0-o|)$ and $\beta_1-\arccos(\delta/|r_1-o|)$. Its angles lie between the initial and final lifted values. Take first hits. Continuity orders them even in the presence of reversals and extra full turns.
+
+On the candidate, each change occurs at $o+\delta n(\theta_j)$. A tie at a tangent leg is resolved by the active vector on the adjacent open arc. Subtract the two sums of the $p_j$ paired with successive displacements. The endpoints cancel, and each internal difference gives $b_{n(\theta_j)}(R(\theta_j)-\delta)$. This proves the identity.
+\end{proof}
+A relaxed motion therefore implies $\Delta(h)\ge0$ for all the tests on a common side, by \eqref{eq:budget}. Its translation set is nonempty by Lemma~\ref{lem:comparison}.
+
+\section{Why a forced direction can determine the command}\label{sec:dirac}
+Suppose $\dom$ is nonempty on the chosen side. A contact that is forced in every placement need not occur in a finite test with exactly zero gap. We use an infimum.
+
+\begin{lem}[Cost of a prescribed change]\label{lem:cost}
+For every unit normal $n$,
+\[
+    \inf_{h:\ \kappa_h(\{n\})\ge1}\Delta(h)
+       =g(n)+h_{\dom}(-n)
+       =\max_{w\in\dom}\big(g(n)-n\cdot w\big).
+\]
+In particular any finite set of forced normals can be included with change weights at least one in tests of arbitrarily small gap.
+\end{lem}
+\begin{proof}
+For $x\in\R^2$ take the infimum of $\sum c_i g(n_i)$ over finite representations $\sum c_i n_i=x$, $c_i\ge0$. This defines a finite sublinear function. It is bounded below by $w\cdot x$ for each feasible $w$, and coordinate directions give an upper bound. The linear functionals it dominates are precisely the members of $\dom$, by testing single directions. Hence it is $h_{\dom}$ by the supporting hyperplane theorem. After reserving one unit of weight at $n$, balance requires a representation of $-n$. Apply Lemma~\ref{lem:comparison} and the polygon construction. Add tests for multiple prescribed changes, using additivity of jumps.
+\end{proof}
+
+\begin{rem}[Why a limit of tests can be needed]
+In unshifted coordinates let $0<a<1$, $b=\sqrt{1-a^2}$, and take the unit disc clipped at $y\le b$ for $T$, with endpoints $(\pm a,b)$. Let $W$ keep its lower half-disc and stretch its upper part by $(x,y)\mapsto(x,cy)$, $c>1$. The concave upper and convex lower graphs bound a convex body, with closing edge still of length $2a$. Its other edges and arcs supply a velocity law by unit-speed traversal. The width at $x=\pm1$ forces zero horizontal translation and those extreme points then force zero vertical translation. The whole lower semicircle is forced. Every normal with positive vertical component has strictly positive gap, by the stretch (the original support point has positive height). A balanced test of zero gap can therefore use only horizontal normals. In particular no such test witnesses the bottom contact.
+\end{rem}
+
+\begin{lem}[Time localization]\label{lem:time}
+Assume the motion realizes $\mu$ exactly and use the side selected by Lemma~\ref{lem:cross}. Let $\alpha<\beta$ be in $E$, in lifted coordinates. Except for a null set of times with nonzero projected velocity and ignoring the two bounding directions,
+\begin{equation}\label{eq:localize}
+    n(\dot X(t))\in(\alpha,\beta)
+    \quad\Longleftrightarrow\quad
+    \tau(\alpha)<t<\tau(\beta).
+\end{equation}
+We identify angles with normals on the chosen open arc. Also $R(\alpha)=\delta$ at every forced angle.
+\end{lem}
+\begin{proof}
+Use tests from Lemma~\ref{lem:cost} with changes of weight at least one at both angles and gaps tending to zero. Exactness identifies their gaps with the left side of \eqref{eq:timegap}. The radial terms give the assertion about $R$. For a single forced angle the same conclusion uses tests with just that one prescribed change.
+
+For each such test, at times between the specified crossings the vector in \eqref{eq:timegap} is active at some direction strictly inside $(\alpha,\beta)$. At times outside, it is active at some direction in the complementary open arc. This follows from the ordered crossings, discarding the countable collection of change times from this sequence of tests.
+
+Write $\phi$ for the actual velocity normal and $\xi$ for an interior direction of the active interval of the assigned vector $p$. On the shorter angular route from $\xi$ to $\phi$, every crossed change at $\theta$ contributes $b_{n(\theta)}|\sin(\theta-\phi)|$ to $h(v(\phi))-p\cdot v(\phi)$. Indeed the active-vector differences telescope and each has this sign on an arc of length at most $\pi$. If the two sides of \eqref{eq:localize} disagree, the shorter route crosses $\alpha$ or $\beta$ strictly inside that route. The corresponding sine is positive. A test-independent lower bound is the minimum of the \emph{positive} members of
+\[
+                   \{|\sin(\alpha-\phi)|,\ |\sin(\beta-\phi)|\}.
+\]
+This set has a positive member whenever a disagreement occurs. A zero member cannot correspond to a strictly interior crossing on a shortest arc. Multiplying by the actual projected speed and integrating over the disagreement set contradicts vanishing gap unless that set is null.
+\end{proof}
+
+\begin{proof}[Necessity of the point-mass condition]
+Choose a countable dense subset of $E$ in the angular interval. Use \eqref{eq:localize} simultaneously for all ordered pairs from it, dropping one null set. The directions in $E$ that fail to be two-sided accumulation points of $E$ form a countable set, since each one-sided gap contains a rational interval and its endpoint is determined by that gap. The monotone function $\tau$ has only countably many discontinuities. These exceptions and the chosen countable set have zero mass after direction atoms are removed.
+
+For any remaining direction $\phi$ in $E_0$, squeeze with pairs of the chosen angles tending to $\phi$ from opposite sides. Almost every occurrence of such a direction must be at $t=\tau(\phi)$. More precisely, this equality holds off the common exceptional set of times, whenever the direction is among those retained. Take a Borel representative $u(t)$ of the joint velocity. Under the time measure $|Pu(t)|\dd t$, the joint velocity on these directions equals the measurable function $u(\tau(\phi))$ of direction. Disintegration gives the claimed point masses. This uses a single common exceptional set of times. Equivalently, the time sets for two distinct retained directions can be separated in order by the chosen intervals. At most countably many can contain two distinct times, since their open spans are disjoint and each such span contains a rational.
+\end{proof}
+
+\section{Executing the law}\label{sec:execute}
+We prove the remaining implications in Theorem~\ref{thm:exact}. Fix a side with nonempty $\dom$. Choose a point of the relative interior of $\dom$ and translate $W$ back by that vector. Now $T\subset W$ and any support equality between $T$ and $W$ is forced, since a nonnegative affine function vanishing at a relative interior point vanishes throughout the set.
+
+\paragraph{The lower chain.}
+Let $[p,q]$ be the intersection of $W$ with the horizontal line through $r_0,r_1$, in that order. This interval contains $[r_0,r_1]$. Traverse the lower boundary from $p$ to $q$ counterclockwise, parametrized by arclength $s\in[0,L]$, and call it $R(s)$. It lies strictly below the line except at its ends. The artificial closing edge points to the left and belongs to the top face of $W$, so it does not contribute. The lower chain is safe because $T$ contains the part of the disc below the line. A point in the open disc strictly below the line would be interior to $T$ and could not lie on $\partial W$.
+
+Except at the endpoints or at the finitely many ends of the candidate arc, every contact of this chain with the disc has normal in $E$. Indeed a supporting line of $W$ there must support the local circular segment of $T$ and is therefore the circle tangent. Its normal belongs to the exposed arc of $T$, and the support equality is forced by the placement. A fixed direction atom corresponds to a face, which meets the circle in at most two points. Thus almost every contact in arclength has a normal in $E_0$. We disregard the null set where the convex boundary has no tangent.
+
+\paragraph{Assigning time.}
+Along $\partial W$ the distribution of normals in arclength is $\bar\sigma$. Remove the artificial closing length on its face. On the remaining arclength use the command measures
+\[
+     \eta_s(\dd u)=\frac{1}{|Pu|}K_{n(s)}(\dd u),\qquad
+     m(s)=\int\dd\eta_s,\qquad U(s)=\int u\dd\eta_s .
+\]
+We set the reciprocal to zero at $Pu=0$, a null event for $K_n$ at $\sigma$-almost every $n$. Disintegration shows that their total is precisely $\mu$ restricted to $Pu\ne0$. In particular $m$ is integrable and finite almost everywhere. On the lower chain $PU(s)=R'(s)$ and $m(s)\ge1/\max_{\operatorname{supp}\mu}|Pu|>0$. The clock $t(s)=\int_0^s m(\xi)\dd\xi$ has a Lipschitz inverse. Using velocity $U(s)/m(s)$ at $t(s)$ follows $R$ exactly, and Jensen gives the relaxed inequalities for the assigned mass. These equalities are unaffected by a face split at $p$ or $q$.
+
+\paragraph{The remaining commands.}
+After the lower chain is assigned, the remaining law on nonzero projections has total projected displacement $D-(q-p)=(p-r_0)+(r_1-q)$. Both summands point to the left or vanish. Split this residual law proportionally to the two lengths. If both vanish, put the entire residual at the start as a zero-displacement block. The two straight connections $r_0$ to $p$ and $q$ to $r_1$ are visible since they are on the outward extensions of the blocked chord. Execute each assigned block exactly by the supporting-half-plane order in Section~2. This works also at a single point. All $Pu=0$ mass can be run separately at the start. The prescribed total first moment supplies the full joint endpoint. This completes the relaxed construction.
+
+\paragraph{Removing the averaging.}
+Suppose now that \eqref{eq:criterion} holds. Almost everywhere on the contact set of $R$, $\eta_s$ is supported on a single command. Leave the clock and velocity unchanged there. The rest of the open parameter interval is a countable union of open slack intervals. Subdivide them, up to endpoints, into countably many intervals $B$ of length smaller than the minimum clearance from the disc on their closures. One construction uses maximal dyadic subintervals satisfying that strict inequality and with closure in the slack set. Every interior nondyadic point is covered.
+
+On the time block corresponding to $B$ run the entire law $\int_B\eta_s\dd s$ in any measurable order. All endpoint increments and durations agree. Total relative variation on this block is $|B|$, because $\int|Pu|\dd\eta_s=1$. Thus no point of the block can reach the open disc. The modified velocity is measurable and bounded. Its primitive agrees with the previous motion off the interiors of the blocks, by countable additivity. The change of variables for the absolutely continuous clock verifies that the contact times contribute exactly their assigned law, even if the contact set has no interior. Together the commands now realize $\mu$ itself.
+\hfill$\square$
+
+\section{What can be inferred from a velocity log?}\label{sec:purify}
+\subsection{The same relative velocities can give different answers}
+Let $\delta=1$, $r_0=(1,0)$, $r_1=(-1,0)$, and keep the midpoint displacement zero. For $0<t<\pi$ put $z(t)=(-\sin t,\cos t)$ and $w=(1/4,0)$. Take the law
+\[
+ \mu=\frac12\int_0^\pi
+       \big(\delta_{(-z(t)/2+w,z(t)/2+w)}
+        +\delta_{(-z(t)/2-w,z(t)/2-w)}\big)\dd t.
+\]
+All robot speeds are at most $3/4$. The law with $w=0$ is executed by the upper semicircle with stationary midpoint. The displayed law has the same relative velocity distribution and admits that relaxed motion by Jensen. It has no exact motion.
+
+Indeed the relative speed must equal one and the time is $\pi$. In polar coordinates $\rho\ge1$ and the total angular variation is at least $\pi$. Equality in
+\[
+    \pi=\int_0^\pi\sqrt{\dot\rho^2+\rho^2\dot\theta^2}\dd t
+                \ge\int_0^\pi |\dot\theta|\dd t\ge\pi
+\]
+forces a unit-speed semicircle with constant angular sign. Each direction determines its time up to a null set, incompatible with the two different midpoint velocities at almost every direction. In the criterion, either sorted body agrees with the corresponding cap up to translation. Even the exact relative law alone misses this obstruction.
+
+\begin{prop}[Repair by a cancelling pair]\label{prop:repair}
+If $\mu$ is relaxed feasible, then $\mu+\varepsilon(\delta_a+\delta_{-a})$ is exact for every $\varepsilon>0$ and every allowed pair with $Pa\ne0$.
+\end{prop}
+\begin{proof}
+The added lengths change $W$ by Minkowski addition of the segment $[-\varepsilon Pa/2,\varepsilon Pa/2]$, up to translation \cite[Prop.~3.5]{CP}. In any previously feasible placement, slack is now strictly positive except at two normals. Removing direction atoms leaves a null exceptional set. Apply Theorem~\ref{thm:exact}. The visible case is immediate.
+\end{proof}
+The horizon increases by $2\varepsilon$. In contrast, adding a pair with zero relative velocity does not repair the semicircle example, since neither the weighted direction law nor its conditional probabilities change.
+
+
+\subsection{Forced contact with no interval of forced directions}
+The obstruction can occur on a set of positive length containing no interval, even with smooth positive angular density on the open arc. Take the unit disc and the horizontal chord $y=-1/\sqrt2$, oriented left to right. The lower arc has normal interval $I=(5\pi/4,7\pi/4)$. Let $F\subset\overline I$ be a closed nowhere dense set of positive length containing the two ends. Choose a nonnegative smooth function $\varphi$ on the circle vanishing precisely on $F$. For example, put a positive smooth bump in each complementary interval, flat at both ends, scaling the $j$th so all derivatives up to order $j$ have sup norm at most $2^{-j}$. Take $\varepsilon>0$ small and write
+\[
+             h=1+\varepsilon\varphi,\qquad
+             Y(\theta)=h(\theta)n(\theta)+h'(\theta)v(\theta).
+\]
+Since $Y'=(h+h'')v$ and $h+h''>0$, this is a strictly convex curve with support $h$. Indeed the derivative of each scalar projection has its signs fixed by the tangent angle, giving its maximum at the indicated normal. The body contains the unit disc. At the two ends of $I$, $Y=n$. Clip the body below the chord to obtain $W$. The part of $Y$ on $I$ is its lower chain by strict convexity. The top edge is exactly the chord.
+
+The two endpoint normals and the upward normal have zero support slack and positively span the plane. Hence the feasible translation is uniquely zero. On $I$ we have $E=F\cap I$. Use the arclength on this chain as the budget of unit relative velocities $v(\theta)$. Its density is $h+h''$ on $I$. Split the joint velocity equally between the two midpoint drifts of the preceding example at every direction. As $\varepsilon$ tends to zero the relative length tends to $\pi/2$, so for small $\varepsilon$ it excludes the other arc of length $3\pi/2$. This law is relaxed feasible but fails exact execution on $F\cap I$. No search restricted to open intervals of forced contact can detect this example.
+
+\subsection{Matching any finite set of readings at the original horizon}
+The next result keeps the original speed restrictions, even a nonconvex compact menu. The proof uses the extreme-point argument familiar from purification theory \cite{DWW}. Its geometric input is the exact realization criterion.
+
+\begin{thm}[Finite statistics and exact motion]\label{thm:pur}
+Fix a compact command set $U$, legal endpoints and horizon. Let $\mu$ on $U$ admit a relaxed motion. Given any finite list of continuous functions $f_1,\ldots,f_k$ on $U$, there is an exact motion with law $\nu$ on $U$ satisfying
+\[
+       \sigma_\nu=\sigma_\mu,\qquad
+       \int f_j\dd\nu=\int f_j\dd\mu\quad(1\le j\le k).
+\]
+One can take $U=\operatorname{supp}\mu$. No convexity of the readings is required.
+\end{thm}
+\begin{proof}
+Include $1$ and all coordinates of $u$ in the list, now of length $b$. Consider the set of positive measures on $U$ with these integrals and the indicated $\sigma$. It is nonempty, convex and weakly compact. For continuous $F$ on the circle, $|Pu|F(n(u))$ extends continuously by zero over $Pu=0$, proving closedness of the direction constraint. Take an extreme point $\nu$ by Krein--Milman.
+
+We show its kernels are point masses almost everywhere on the nonatomic part of $\sigma$. Otherwise some Borel set $B$ from a countable base has $0<K_n(B)<1$ on a set of positive nonatomic measure. Partition this set into $b+1$ disjoint measurable pieces $A_i$ of positive measure. Put
+\[
+    a_i(u)={\bf1}_{A_i}(n(u))\big({\bf1}_B(u)-K_{n(u)}(B)\big)
+\]
+on nonzero projections and zero elsewhere. Choose measurable versions. These bounded functions have disjoint supports and are nonzero in $L^1(\nu)$. Each signed measure $a_i\nu$ has zero weighted direction measure by conditional centering. The $b+1$ vectors $(\int f_j a_i\dd\nu)_{j=1}^b$ are linearly dependent. A nontrivial linear combination $a$ of the $a_i$, scaled to $|a|\le1$, gives distinct feasible measures $(1\pm a)\nu$, a contradiction. This argument needs no lower bound on nonzero relative speeds.
+
+The translation tests depend only on $\sigma$ and the endpoints. Thus $\nu$ passes on the same side and meets the point-mass condition. Theorem~\ref{thm:exact} completes the proof.
+\end{proof}
+
+\begin{cor}[Closure and optimization]\label{cor:dense}
+At fixed $U,H,X_0,X_1$, the weak closure of the exact laws is precisely the relaxed feasible laws. For any finite family of continuous velocity readings the two sets give identical attainable vectors of integrals. Any continuous objective of these vectors, under closed constraints on the vectors, attains its minimum by an exact motion whenever feasible.
+\end{cor}
+\begin{proof}
+The relaxed set is compact. In the blocked case it is a union of two closed sets given by the inequalities in Lemma~\ref{lem:comparison}, restricted to the compact space of measures of the specified mass and moment. In the visible case the moment condition suffices. A weak neighborhood uses finitely many continuous tests, so Theorem~\ref{thm:pur} gives both density and equality of attainable vectors. Their common set is compact.
+\end{proof}
+
+In particular one cannot characterize exact laws by any system of weakly closed inequalities, even an infinite system, on the compact menu of the semicircle example. More strongly, for any fixed finite list of continuous readings there is an exact law with precisely the same readings as that example. The exceptional feature is simultaneous specification of the entire law.
+
+
+\begin{prop}[Topology at a fixed direction measure]\label{prop:generic}
+Fix also $\sigma$ and any finite list of continuous integral equalities. Within a nonempty set of relaxed laws satisfying these data, exact laws form a dense $G_\delta$ in the weak topology. Either every law there is exact, or the inexact laws are dense as well.
+\end{prop}
+\begin{proof}
+Density follows by adding the specified readings in Theorem~\ref{thm:pur}. The visible case is immediate. For a fixed feasible side the set $E_0$ is Borel and common to all these laws, using the reflected direction measure if necessary. For continuous $F$ from the circle to joint velocity space put
+\[
+       Q_F(\nu)=\int_{Pu\ne0}{\bf1}_{E_0}(n(u))
+                        |u-F(n(u))|^2 |Pu|\dd\nu(u).
+\]
+This is continuous on the indicated set. Approximate the indicator in $L^1(\sigma)$ by continuous functions. The error is uniform in $\nu$ because $U$ is compact and $\sigma$ fixed. Each approximate integrand extends continuously by zero. Now $\inf_F Q_F$ is the integrated conditional variance on $E_0$, by the squared-error identity for conditional means and density of continuous functions in $L^2(\sigma)$. Its zero set is a $G_\delta$, by intersecting the open strict sublevel sets at $1/k$. Take the finite union over feasible sides.
+
+If an inexact law exists, mix any positive fraction of it into any other law in the set. The direction measure is unchanged, so the conditional kernels mix with those same proportions. On every feasible side a positive mass of kernels remains non-Dirac. The mixture is inexact and its added fraction can be arbitrarily small.
+\end{proof}
+
+\section{One convex obstacle and a classification by boundary length}\label{sec:body}
+We allow $X\in\R^m$ and an arbitrary linear map $P:\R^m\to\R^2$. Let $C$ be any compact convex planar set with interior. We require $PX$ to avoid $\operatorname{int}C$. For two translating bodies of fixed orientations with reference shapes $C_A,C_B$, the relative exclusion is the Minkowski difference $C_A+(-C_B)$. The following extension includes polygons and bodies with no curvature bounds.
+
+\begin{thm}[General planar exclusion]\label{thm:body}
+The relaxed and exact criteria of Theorem~\ref{thm:exact}, Proposition~\ref{prop:repair}, Theorem~\ref{thm:pur}, Corollary~\ref{cor:dense} and Proposition~\ref{prop:generic} hold with $\D$ replaced by $C$. For the blocked chord use the same clipped hull $T$ and take $I$ to be the open interval of normals along its lower obstacle boundary, as specified below. The run count is addressed separately in Section~\ref{sec:finite}.
+\end{thm}
+\begin{proof}
+We detail the changes to handle corners and edges. The visible case uses separation of the chord from the open convex set. In the blocked case choose $o\in(r_0,r_1)\cap\operatorname{int}C$ on the chord. With $r_0$ on the left define
+\[
+       V_i=\{n\in\sph:n\cdot r_i\ge h_C(n)\}\qquad(i=0,1).
+\]
+These nonempty closed angular intervals consist of directions in the polar cone of $C-r_i$. Since $o$ is interior they lie strictly in the left and right semicircles respectively. Choose lifts $V_i=[l_i,h_i]$ with
+\[
+    \pi/2<l_0\le h_0<3\pi/2<l_1\le h_1<5\pi/2.
+\]
+Then $I=(h_0,l_1)$. The other gap runs from $h_1$ to $l_0+2\pi$.
+
+The hull of $C$ and the endpoints, clipped below the chord, is $T$. Indeed any convex combination of a point of $C$ and a point of the chord lying strictly below the chord must use a point of $C$ below the chord. The horizontal section of $C$ lies in the chord. For normals in either gap the exposed face of the full hull belongs to $C$ and excludes the endpoints. Such a face cannot meet the chord. Its height has constant sign on each gap, by compactness and connectedness of the gap (the two signs define disjoint open subsets). Testing the vertical directions gives negative height on $I$ and positive height on the other gap. For the upper gap the maximum over $T$ is therefore at an endpoint, since a maximizer strictly below the line would also maximize over the full hull. Thus $h_T=h_C$ on $\overline I$, and outside $\overline I$ the support comes from the endpoints. At a bounding normal of $I$ the connecting segment to the corresponding endpoint lies in a supporting line. These observations identify the arc and its legs even when a leg continues along a flat face.
+
+For each $n\in I$ choose a support point $x(n)$ on the exposed face of $C$, taking the first one in positive boundary order. The rays from $o$ through these points are ordered, with ties permitted. Indeed radial projection from the interior gives an orientation-preserving homeomorphism of the boundary with the circle, and the supporting normals of a convex boundary turn monotonically. Orient a legal motion by the positive net lift about $o$. It crosses all these rays on its way from the left ray to the right. At its first hit $\tau(n)$ it has
+\[
+     r(\tau(n))=o+a(n)(x(n)-o),\qquad a(n)\ge1 .
+\]
+The crossing identity holds with the radial excess replaced by
+\[
+     n\cdot(r(\tau(n))-x(n))=(a(n)-1)(h_C(n)-n\cdot o)\ge0.
+\]
+The integration on the candidate splits at $x(n)$, with a tie on a face resolved either way. Several changes at one corner give zero intervening time and zero intervening candidate displacement. Thus the same identity, the same nonnegative defects and the same localization argument apply. A nondecreasing $\tau$ suffices for the squeeze at its continuity points.
+
+In the execution proof, a contact strictly below the chord at a differentiability point of $\partial W$ has a normal supporting $C$, by local containment of the obstacle. That normal lies in $\overline I$ by the support description above and the strict height of the contact. In fact for $n\in V_i$ a tie at negative height requires equality $n\cdot r_i=h_C(n)$, which can occur only at the ends of $V_i$ unless $r_i$ itself is a boundary point. In the latter case an interior normal of $V_i$ exposes only $r_i$. Normals at the ends of $V_i$ add at most finitely many exceptional directions.
+
+A flat contact can now have positive length at a direction atom. In each open slack component take the dyadic cells used there. On the remaining contact set of each face, decompose its relative interior into intervals and run each such law along its segment in any order. All projected velocities on the face are positive multiples of the same tangent, so the path remains on that segment and has the correct endpoints. This works because the intersection of the face with $C$ is a closed interval or empty, by convexity. Discard countably many endpoints. On the rest of the contact set the point-mass rule applies almost everywhere. The clock and countable additivity argument are unchanged. This proves the criterion. The other conclusions used only that criterion and the same direction measure.
+\end{proof}
+
+\begin{thm}[When averaging is always removable]\label{thm:class}
+Let $P$ be onto. For a fixed $C$, the following are equivalent.
+\begin{enumerate}
+\item For every choice of legal endpoints and compactly supported law with the correct displacement, relaxed feasibility implies exact feasibility.
+\item Up to a set of arclength zero, $\partial C$ is covered by countably many straight segments.
+\end{enumerate}
+Thus every polygon has this property. No strictly convex body has it.
+\end{thm}
+\begin{proof}
+Assume (2). The lower chain of $W$ is simple. Contacts outside the given segments have zero arclength. In the relative interior of a segment, contact at a differentiability point of the chain forces the normal of the segment. These countably many normals account for no nonatomic contact mass. The execution proof therefore works without any further assumption on the law.
+
+Conversely, remove all nontrivial maximal straight boundary segments, including their endpoints. There are at most countably many, by disjointness of their relative interiors in boundary arclength. If (2) fails, choose a positively oriented boundary subarc of length $L$ less than half the perimeter carrying positive remaining length. We can choose its two distinct endpoints in the remainder, for instance on opposite sides of a density point within a sufficiently short interval. Their chord is blocked. The two candidates are the complementary boundary arcs. The shorter arc is the only one that can pass the Euclidean length test with budget $L$. This test follows either by uniform polygonal approximation or by perimeter monotonicity after closing the chord.
+
+Take a linear right inverse $B$ of $P$ and write $v(s)$ for the unit tangent of the shorter arc. Use initial joint point $Br_0$ and final joint point $Br_1$. Prescribe the law
+\[
+       \mu=\int_0^L\left(\tfrac14\delta_{2Bv(s)}
+                     +\tfrac12\delta_{Bv(s)}\right)\dd s .
+\]
+Its projected length measure is exactly that of the short arc. The relaxed motion traverses this arc in time $3L/4$ with joint velocity $4Bv(s)/3$. For the short side $W$ agrees with $T$ up to translation, so all interior arc normals are forced. Outside the removed segments the distribution of tangent directions has no atoms, since each supporting face is a point or a segment. On a positive nonatomic mass of normals the two distinct speeds have equal conditional weight. Theorem~\ref{thm:body} rules out exact execution. This argument needs no freedom in $\ker P$.
+\end{proof}
+
+The distinction concerns length rather than the number of faces. An infinite convex polygon with a single accumulation point of vertices can satisfy (2). A stadium with circular end caps fails it, however long its straight sides are.
+
+\section{Sharp run count and an algorithm for two discs}\label{sec:finite}
+A run is a positive time interval of constant \emph{joint} velocity. Merge identical commands before counting. We now require the given command durations, with no averaging. The route can change and there is no prescribed homotopy class.
+
+\begin{thm}[One cut in a circular order]\label{thm:cut}
+Suppose $C$ is centrally symmetric, including a disc, and $\mu$ has $N$ distinct commands of positive duration. If relaxed feasible, it is executable in at most $N+1$ runs. After choosing the orientation, the nonzero projections have cyclic angular order, with at most one command split between the two ends. For $N\le2$ no split is needed. For each $N\ge3$ the worst case already for two discs is $N+1$.
+\end{thm}
+\begin{proof}
+Set $V_i=\lambda_i Pu_i$, so $\sum V_i=D$. Put the zero projections aside and run them intact first. With a visible chord the two half-plane groups can be ordered cyclically with no split. Assume the chord is blocked.
+
+\paragraph{Selecting a side.}
+Use the angular notation for $V_0,V_1$ from Section~\ref{sec:body} only in this paragraph, where these denote the endpoint cones. In one orientation $W$ covers a translate of $T$. To test the other side in the same coordinates let $T'$ be the upper hull cap reflected through the midpoint of $r_0,r_1$. Indeed reversing the chain and applying this central reflection leaves its velocity distribution unchanged. Equivalently, if $S$ reflects the horizontal coordinate system across the chord, sorting the reflected commands gives $-SW$ up to translation, because the circular order reverses. Hence the second test is to cover a translate of $T'$.
+
+If $l_1-h_0>\pi$, the interval $[h_1-\pi,l_0+\pi]$ of normals on the reflected opposite arc lies in $[h_0,l_1]$ and has length less than $\pi$. On this subinterval central symmetry about $c$ gives
+\[
+            h_{T'}(n)-h_T(n)=(r_0+r_1-2c)\cdot n .
+\]
+At both ends this is nonpositive since $T$ contains both endpoints. The intermediate normals are nonnegative combinations of these end normals. Elsewhere the support of $T'$ comes from the endpoints. Thus $T'\subset T$. We can reorient and assume the feasible arc has normal width at most $\pi$. This selection is used for finite menus only.
+
+\paragraph{Two support identities.}
+Write $e(t)=(\cos t,\sin t)$ and $N(t)=-Je(t)$. Let $[A,B]$ be the interval of \emph{tangent} angles on this cap, so $0<B-A\le\pi$ and $h_T(N(t))=h_C(N(t))$ throughout. The direction of $D$ is strictly inside this interval, because it is the integral of the tangents and $T$ has interior.
+
+Let $F$ consist of the increments of the form $V_i=-a_i e(s_i)$ with $s_i\in[A,B]$, $a_i>0$. The remaining nonzero increments form $G$ and have unique arguments $\phi_i\in(B-\pi,A+\pi)$. Start $W$ at zero with $G$ sorted by increasing $\phi_i$, followed by $F$ and $-D$ sorted together by increasing argument $s+\pi$. Define
+\[
+       S(t)=\sum_{i\in G,\ \phi_i\le t}V_i,\qquad
+       Z=\sum_{i\in F}[0,V_i]
+\]
+with Minkowski addition. For $A\le t\le B$, writing $n=N(t)$, we have
+\begin{equation}\label{eq:two}
+     h_W(n)=n\cdot S(t),\qquad h_W(-n)=h_Z(n)+(-n\cdot D)_+ .
+\end{equation}
+Along $G$ the sign of each scalar increment is that of $\sin(t-\phi_i)$, first nonnegative and then nonpositive. On the remaining chain it is the sign of $\sin(s-t)$, first nonpositive and then nonnegative. As the walk closes at zero, the negative of the minimum is the sum of all positive increments on that last chain, giving the second formula.
+
+\paragraph{A prefix assembled from the actual commands.}
+Choose $q$ so that $T\subset r_0+q+W$. Both $-q$ and $D-q$ lie in $W$. By \eqref{eq:two},
+\begin{align}
+      n\cdot q &\le\min(0,n\cdot D)+h_W(-n)=h_Z(n),\label{eq:upper}\\
+      n\cdot(r_0+q+S(t))&\ge h_C(n). \label{eq:lower}
+\end{align}
+Let $K$ be the cone generated by $N([A,B])$ and $K^*=\{x:n\cdot x\ge0\ \forall n\in K\}$. Every unit vector of $K$ occurs in this interval, including in the half-plane case. Thus \eqref{eq:upper} implies $q\in Z-K^*$. Otherwise strict separation from this closed convex set would require a normal in $K$ to have finite upper support, and there the support is $h_Z$. Choose $q_0\in Z$ with $q_0-q\in K^*$.
+
+Put $m=(A+B)/2$, $e_*=e(m)$ and $b=N(m)$. In $Z$, keep the $e_*$ coordinate of $q_0$ and maximize the $b$ coordinate. The new point $q'$ still satisfies \eqref{eq:lower} since $N(t)\cdot b=\cos(t-m)\ge0$. Each generator of $Z$ has coordinates
+\[
+         (-e_*\cdot V_i,b\cdot V_i)=a_i\big(\cos(s_i-m),\sin(s_i-m)\big).
+\]
+The first coordinate is nonnegative. When positive, the ratio of the second to the first increases with $s_i$. The fractional knapsack rule therefore fills in decreasing order of $s_i$, splitting at most one generator. Indeed, transferring equal first-coordinate mass from a smaller ratio to a larger one improves the objective. At width $\pi$ include the zero-weight generators with $s_i=B$ and exclude those with $s_i=A$. Resolve ties by a fixed order. Thus $q'$ is a suffix of the sorted $F$ list, possibly starting inside one increment.
+
+\paragraph{Execution.}
+Run this suffix, then $G$, then the rest of $F$, using increasing angles in each group and omitting the closing edge. The starting group, with angles $s_i-\pi$, and the part of $G$ before $A$ have nonnegative increments in the normal $N(A)$, starting at the supporting line through $r_0$. The final group with angles $s_i+\pi$ and the part of $G$ after $B$ have nonpositive increments in $N(B)$, ending at the supporting line through $r_1$. An edge of $G$ at $t\in[A,B]$ has constant projection on $N(t)$ equal to the left side of \eqref{eq:lower} with $q'$. This remains true with tied directions. Each point of every run is safe. All durations and hence the entire joint displacement are correct.
+
+If there are only two nonzero increments in the blocked case then $W$ must be a nondegenerate triangle with horizontal top edge of length $d$. The only horizontal chord of length $d$ in it is that edge. In a covering placement the endpoints therefore occupy its ends. The other two edges are a safe lower chain, requiring no split. A single increment cannot pass a blocked chord.
+
+\paragraph{Why a split is necessary.}
+Take $\delta=1$, $r_0=(1,0)$, $r_1=(-1,0)$ and $u_i=(-z_i/2,z_i/2)$. The three commands are
+\[
+\begin{array}{c|ccc}
+  i&1&2&3\\ \hline
+  z_i&(1,0)&(-3/4,1)&(-3/4,-1)\\
+  \lambda_i&1/2&5/3&5/3
+\end{array}
+\]
+Only command 1 can start or finish, as either diagonal enters the open disc immediately at the start or on reversing from the goal. Four runs suffice in the order $1,2,3,1$, with $1/4$ at each end. The intermediate vertices are $(5/4,0),(0,5/3),(-5/4,0)$. The diagonal edges lie on $\pm4x+3y=5$. Indeed in any four-run schedule, if the first duration is $a\in[0,1/2]$, the first diagonal passes within $4(1+a)/5$ of the origin. The perpendicular foot is reached after $12(1+a)/25<5/3$. Thus $a\ge1/4$, and reversal gives $1/2-a\ge1/4$. This forces the split even if the diagonal order is reversed.
+
+For $N\ge3$ replace command 2 by $k=N-2$ velocities $(-3/4+t_j,1)$, each lasting $5/(3k)$, with distinct rational $|t_j|<1/4$ of mean zero. Run them in decreasing order of $t_j$. Every prefix sum of the perturbations is nonnegative, so the entire replacement stays in $4x+3y\ge5$ and finishes at the same point. Still only command 1 can start or finish, forcing at least $N+1$ runs. All robot speeds are less than one.
+\end{proof}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.52,font=\small,>=stealth]
+\begin{scope}
+\filldraw[draw=black!50,fill=ink!6] (0,0) circle(1);
+\draw[ink!50,densely dashed] (.8,.6)--(0,0)--(-.8,.6);
+\draw[teal,very thick] (1.25,0)--(0,1.66667)--(-1.25,0);
+\draw[teal,thick,->] (1.25,0)--(.54375,.94167);
+\draw[teal,thick,->] (0,1.66667)--(-.52,.97333);
+\draw[amber,very thick,->] (1,0)--(1.25,0);
+\draw[amber,very thick,->] (-1.25,0)--(-1,0);
+\foreach \x in {-.8,.8}{\fill[teal] (\x,.6) circle(.036);}
+\foreach \x in {-1,1}{\fill[ink] (\x,0) circle(.035);}
+\node at (0,-.42) {$|r|<1$};
+\node[below right] at (1,0) {$r_0$};
+\node[below left] at (-1,0) {$r_1$};
+\node[above] at (0,1.67) {$(0,5/3)$};
+\node[right] at (.87,.75) {$2$};
+\node[left] at (-.87,.75) {$3$};
+\end{scope}
+\begin{scope}[xshift=3.15cm,yshift=-.45cm]
+\draw[black!45,->] (0,0)--(3.4,0) node[right] {$a$};
+\draw[black!45,->] (0,0)--(0,2.4);
+\draw[black!55,dashed] (0,1.85)--(3.05,1.85) (1.5,0)--(1.5,1.85);
+\draw[teal,very thick] (0,.37)--(1.5,1.85)--(3,.37);
+\foreach \x in {0,3}{\fill[teal] (\x,.37) circle(.035);}
+\fill[amber] (1.5,1.85) circle(.05);
+\node[above] at (1.5,1.9) {$(1/4,1)$};
+\node[left] at (0,1.85) {$1$};
+\node[left] at (0,.37) {$0.8$};
+\node[left] at (0,2.3) {$d_{\min}$};
+\foreach \x/\lab in {0/0,1.5/{1/4},3/{1/2}}{\node[below] at (\x,0) {$\lab$};}
+\end{scope}
+\end{tikzpicture}
+\caption{The horizontal command is split between the two ends of the path (left). The minimum centre distance reaches one only for an equal split (right). The vertical scale starts at $0.75$.}
+\end{figure}
+
+\subsection{A linear program with two placement variables}
+For a given orientation pre-sort $Pu_i$ and $-D$. Write $w_j(\lambda)$ for the sum of all increments through edge $j$ in that order, starting at zero and using the fixed edge $-D$. At its prescribed normal $n_j$, impose
+\begin{equation}\label{eq:lp}
+       n_j\cdot x+h_T(n_j)\le n_j\cdot w_j(\lambda).
+\end{equation}
+Also impose $\lambda_i\ge0$ and the joint endpoint equation. Skip zero projections. All constraints are linear in the durations and the two coordinates of $x$, even when some durations become zero. Indeed the endpoint equation closes the polygon, so the right side is its support value even at a prescribed direction with zero length. All actual facets are tested. A degenerate segment cannot contain the blocked cap, and its two opposite perpendicular normals already detect this. For the disc $h_T(n_j)$ is the endpoint maximum outside the candidate interval and $o\cdot n_j+\delta$ within. A visible chord requires only the endpoint equation and nonnegativity.
+
+This gives two linear programs with $O(N)$ constraints each. Prefix variables can express the sums with $O(N)$ nonzero coefficients in fixed joint dimension. One can prescribe or optimize durations, including linear constraints on accumulated readings. With the origin convention of \eqref{eq:two} we have $q=-x-r_0$. For a feasible solution with a short turn, find $q_0$ by linear feasibility in coefficients in $[0,1]$ using the two end normals to describe $K^*$, adding a middle normal at width $\pi$. Then the scan of Section~\ref{sec:finite} gives the runs. If the long side passed for a centrally symmetric body, use the other side as in the proof. This is a real-arithmetic description given support data.
+
+For a general asymmetric obstacle the execution in Section~\ref{sec:execute} also gives a finite bound of $N+4$. Choose individual edges for the commands even at ties. Cutting at $p,q$ costs at most two splits. To partition the residual list between the two connections take an extreme point of the box of fractions with the first projected displacement fixed. This box section is nonempty by proportional allocation. At most two fractions are interior since a dependence among three planar vectors permits a two-sided perturbation. Each connector is executed without further splitting. We do not assert sharpness of this last bound.
+
+\section{Consequences for the two original robots}\label{sec:goals}
+
+For the following applications all velocity polytopes are compact with zero in their interiors. The reductions concern polygonal speed or length constraints. They do not turn a Euclidean circle into a finite menu.
+
+\paragraph{Makespan.}
+Take the vertices of the joint velocity polytope. For any legal motion, measurable barycentric decomposition on a triangulation gives total vertex durations with the correct joint displacement and the same time. The original motion is relaxed feasible for these durations by Jensen. Conversely Theorem~\ref{thm:cut} executes the vertex durations themselves. Thus minimizing their sum in \eqref{eq:lp} over the two sides yields the exact makespan and a vertex schedule with at most one split. The minimum is attained because a feasible time bound makes the duration set compact and the constraints are closed after projection of the polyhedra.
+
+\paragraph{Minimizing the larger of two travelled lengths.}
+For polygonal gauges take separate commands $(v,0)$ and $(0,w)$ from the individual unit-ball vertices. Decompose each robot velocity on its scaled boundary face. The total assigned time for its commands equals its gauge length. For each test of Section~\ref{sec:gaps}, subadditivity and homogeneity bound the test on the original motion by the two groups' combined budget. The crossing lemma then gives \eqref{eq:lp} on one common side. The vertex schedule executes these lengths exactly. Minimize the larger group total by an epigraph variable. This gives an optimal motion with at most one robot moving at any time.
+
+\paragraph{Sum of completion times.}
+For independent polygonal speed balls and completion defined by staying at the goal from that time on, fix the first robot to finish and the other robot's position at that event. Replace the first phase by a makespan-optimal vertex schedule. In the second phase use vertices for the unfinished robot and zero for the finished one. If phase durations are $t_1,t_2$, the sum is bounded above by $2t_1+t_2$, with equality at the global minimum after optimizing over event and order. Indeed every original motion supplies an event with exactly this accounting, and earlier completion only improves the constructed motion. Existence follows by uniform compactness on a common bounded horizon with motions extended at rest, taking limits also of both completion times. The event position remains a continuous variable. Reordering across the event would not preserve this reasoning.
+
+\subsection{A sharp failure of projected total-variation tests}\label{sec:sharp}
+Take $r_0=(1,0)$, $r_1=(-1,0)$, $\delta=1$, zero midpoint displacement. Let $0<a\le1$ and put $s=\sqrt{1+a^2}$. Give each relative velocity $z$ the joint velocity $(-z/2,z/2)$ and use the following masses, with $e\ge0$.
+\[
+\begin{array}{c|cccc}
+ z &(1,0)&(-a,1)&(-a,-1)&(-1,0)\\ \hline
+ \text{mass}&e&1&1&e+2-2a
+\end{array}
+\]
+Both relative candidates are semicircles. They have the same distribution of oriented tangents.
+
+\begin{prop}\label{prop:threshold}
+The budget passes every test by the maximum of two linear forms exactly when $e\ge s-1$. It is realizable exactly when $e\ge2(s-1)$.
+\end{prop}
+\begin{proof}
+By equality of first moments, two-form tests are equivalent to testing $|p\cdot z|$ for every $p$. Write $x=|p_1|,\ y=|p_2|$. The required inequality is
+\[
+       2\sqrt{x^2+y^2}\le (2e+2-2a)x+2\max(ax,y).
+\]
+For fixed $x$ the largest deficit occurs at $y=ax$, proving the first threshold.
+
+Now use $h(z)=(z_1+a|z_2|)_+$, where the subscript denotes positive part. Its budget is $e$, whereas the arc costs
+\[
+       2\int_0^{\arctan a}(a\cos t-\sin t)\dd t=2(s-1).
+\]
+This is necessary for both sides. To attain it on the upper arc decompose $(-\sin t,\cos t)$ into $|\cos t|$ copies of $(-a,\operatorname{sgn}\cos t)$ and horizontal motion of signed rate $a|\cos t|-\sin t$. The diagonal totals are one each, and the positive horizontal total is exactly the displayed integral. The negative total follows by the endpoint equation. Use the sum of the nonnegative rates as the time density and their normalized mixture as joint velocity. Jensen proves \eqref{eq:budget}. Any excess is a pair of cancelling horizontal masses, which can be averaged during a pause.
+\end{proof}
+
+\begin{cor}[Error in a time prediction]\label{cor:timeloss}
+Let $Q$ be the convex hull of the four relative velocities above. With independent velocity constraints $\dot A\in-Q/2,\ \dot B\in Q/2$, the optimum is $4s-2a$. Relaxing the three-form inequalities to all two-form tests gives $2s+2-2a$. For $a=3/4$ these times are $7/2$ and $3$, respectively.
+\end{cor}
+\begin{proof}
+Every relative velocity belongs to $Q$, and every such velocity is possible with fixed centre. Split each relative velocity among the four generators of $Q$ using a triangulation. At $a=1$ the last generator is redundant and may still be used. This preserves time and displacement and weakly increases convex budgets. For the relaxation one can lift the split with centre fixed, since the prescribed centre displacement is zero. The diagonal masses must be equal, say $u$ each. Testing vertical variation gives $u\ge1$. If the positive horizontal mass is $e$, the negative mass is $e+2-2au$ and duration is $2e+2+2(1-a)u$. The two-form test at $y=ax$ still gives $e\ge s-1$, and the three-form test still gives $e\ge2(s-1)$. Both bounds on duration are attained at $u=1$ by Proposition~\ref{prop:threshold}, in their respective problems.
+\end{proof}
+
+\section*{Scope and verification}
+The criteria concern time-independent joint commands, a single convex exclusion in a two-dimensional projection, and measurable switching with contact allowed. They impose no dynamic penalty for a switch. The single-cut bound in Theorem~\ref{thm:cut} uses central symmetry. The proof of the general realization criterion does not require it.
+
+\paragraph{Use of AI and formal verification.}
+OpenAI Codex generated the mathematical draft, assisted with literature comparison and performed partial formal checks. The proofs here are written arguments. Separate Lean files check finite allocation identities, the ordered cut argument, the algebra of the crossing identity and the countability step of time localization. The planar geometry, measure theory and overall theorems have not been formalized end to end.
+
+\begin{thebibliography}{99}
+\bibitem{AH}
+M. Abrahamsen and D. Halperin.
+Ten problems in geobotics.
+\emph{Computing in Geometry and Topology} 5(1), 10:1--10:34, 2026.
+\art{10.57717/cgt.v5i1.85}.
+
+\bibitem{HPS}
+J. Hu, M. Prandini and S. Sastry.
+Optimal coordinated motions of multiple agents moving on a plane.
+\emph{SIAM Journal on Control and Optimization} 42(2), 637--668, 2003.
+\art{10.1137/S0363012901387562}.
+
+\bibitem{KL}
+D. G. Kirkpatrick and P. Liu.
+Characterizing minimum-length coordinated motions for two discs.
+\emph{Canadian Conference on Computational Geometry}, 252--259, 2016.
+\href{https://arxiv.org/abs/1607.04005v4}{arXiv:1607.04005v4}.
+
+\bibitem{KL2}
+D. G. Kirkpatrick and P. Liu.
+Minimum-length coordinated motions for two convex centrally-symmetric robots.
+\href{https://arxiv.org/abs/2503.02010}{arXiv:2503.02010}, 2025.
+
+\bibitem{CGK}
+P. Chon\'e, N. Gozlan and F. Kramarz.
+Weak optimal transport with unnormalized kernels.
+\art{10.1137/22M1501301}.
+\href{https://arxiv.org/abs/2203.16227}{arXiv:2203.16227}.
+
+\bibitem{ST}
+S. Schrott and D. Toneian.
+On Strassen's theorem for support functions.
+\href{https://arxiv.org/abs/2310.20402}{arXiv:2310.20402}.
+
+\bibitem{RS}
+R. Silverman.
+\href{https://msp.org/pjm/1973/47-2/pjm-v47-n2-p20-p.pdf}{Decomposition of plane convex sets. I}.
+\emph{Pacific Journal of Mathematics} 47(2), 521--530, 1973.
+
+\bibitem{CP}
+N. Charon and T. Pierron.
+On length measures of planar closed curves and the comparison of convex shapes.
+\href{https://arxiv.org/abs/2010.13964}{arXiv:2010.13964}.
+
+\bibitem{FM}
+I. F\'ary and E. Makai, Jr.
+\href{https://real-j.mtak.hu/5483/1/StudScientMath_17.pdf\#page=149}{Isoperimetry in variable metric}.
+\emph{Studia Scientiarum Mathematicarum Hungarica} 17, 143--158, 1982.
+
+\bibitem{L}
+E. Lutwak.
+Containment and circumscribing simplices.
+\emph{Discrete \& Computational Geometry} 19, 229--235, 1998.
+\art{10.1007/PL00009342}.
+
+\bibitem{Ku}
+S. S. Kutateladze.
+Interaction of order and convexity.
+\href{https://arxiv.org/abs/0705.4124}{arXiv:0705.4124}.
+
+\bibitem{Vy}
+V. Vysotsky.
+The isoperimetric problem for convex hulls and the large deviations rate functionals of random walks.
+\href{https://arxiv.org/abs/2306.12359}{arXiv:2306.12359}.
+
+\bibitem{BOS}
+M. Blondin, P. Offtermatt and A. Sansfa\c con-Buchanan.
+\href{https://michaelblondin.com/papers/BOS23.pdf}{Verifying linear temporal specifications of constant-rate multi-mode systems}.
+\emph{LICS}, 2023.
+
+\bibitem{Iz}
+I. Izmestiev.
+A general discrete Wirtinger inequality and spectra of discrete Laplacians.
+\href{https://arxiv.org/abs/1502.03186}{arXiv:1502.03186}.
+
+\bibitem{DWW}
+A. Dvoretzky, A. Wald and J. Wolfowitz.
+Elimination of randomization in certain statistical decision procedures and zero-sum two-person games.
+\emph{Annals of Mathematical Statistics} 22, 1--21, 1951.
+\art{10.1214/aoms/1177729689}.
+
+\bibitem{AKR}
+N. Augier, M. Korda and R. Rios-Zertuche.
+Young measure relaxation gaps for controllable systems with smooth state constraints.
+\href{https://arxiv.org/abs/2503.13776}{arXiv:2503.13776}.
+
+\end{thebibliography}
+\end{document}
