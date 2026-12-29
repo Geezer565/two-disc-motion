@@ -1,39 +1,62 @@
 # Exact velocity distributions for two discs avoiding collision
 
-[Xiaobing Ma](https://orcid.org/0009-0009-4551-1916), [Kezhuo Yang](https://orcid.org/0009-0008-8261-0596), and [Daoyan Chen](mailto:2024312149@stu.hit.edu.cn)
+[Xiaobing Ma](https://orcid.org/0009-0009-4551-1916) · [Kezhuo Yang](https://orcid.org/0009-0008-8261-0596) · [Daoyan Chen](mailto:2024312149@stu.hit.edu.cn)
 
 South China University of Technology · Shanghai Jiao Tong University · Harbin Institute of Technology, Shenzhen
 
-[Preprint (PDF)](paper/disc-laws.pdf) · [LaTeX source](paper/disc-laws.tex) · [Two-disc exchange (HTML, Chinese)](examples/exchange.html)
+[Read the paper](paper/disc-laws.pdf) · [Lean proofs](lean/) · [Verification logs](verification/) · [Examples](examples/)
 
-Suppose a controller records the time spent at each pair of velocities but loses the order. Can the two discs still reach their destinations without overlapping?
+A controller recorded how long two discs spent at each pair of velocities but lost the order. Can the commands be rearranged to reach the same destinations without a collision?
 
-For a feasible finite menu of **N** commands, sorting the relative velocities in circular order and splitting at most one command suffices. For three commands the split can be unique. Download the [interactive example](examples/exchange.html) and open it locally to vary the split. Giving the horizontal command a quarter of a second at each end keeps the discs tangent at the two closest approaches.
+## Paper
 
-For a continuous menu the relative velocity distribution alone need not determine feasibility. The paper describes the additional condition at forced contacts (Theorem 2.1), explains what finitely many measurements can detect (Section 6), and classifies planar convex exclusions for which averaging is always removable (Theorem 7.2).
+[Preprint (PDF, 17 pages)](paper/disc-laws.pdf) · [Self-contained LaTeX source](paper/disc-laws.tex)
 
-## Reproducing the checks
+For a finite menu of $N$ commands, a feasible averaged motion can be replaced by a schedule that uses every command for its prescribed duration. Sorting the relative velocities in circular order and splitting at most one command suffices. For $N \ge 3$, some instances require $N+1$ constant runs.
 
-From the repository root, use Python 3.10 or later and Lean 4.12.0 on PATH. No Mathlib installation is required.
+For continuous distributions, two commands can share a relative direction and differ in their joint velocities. At certain forced contacts that distinction decides whether the distribution can be executed exactly.
+
+| Question | Where to look |
+|---|---|
+| When is the entire joint velocity distribution realizable? | Theorem 2.1, Sections 3–5 |
+| What can finitely many velocity measurements detect? | Section 6 |
+| Which planar convex obstacles always allow averaging to be removed? | Theorem 7.2 |
+| How many constant runs are necessary and sufficient for two discs? | Theorem 8.1 |
+
+To build the PDF, run `pdflatex disc-laws.tex` three times in [paper/](paper/).
+
+## Lean proofs
+
+[Proof guide](lean/README.md) · [Verification script](lean/verify.py)
+
+| File | Formalized step | Named theorems |
+|---|---|---:|
+| [Balance.lean](lean/Balance.lean) | Crossing identity and bounds on the nonnegative terms | 9 |
+| [Locks.lean](lean/Locks.lean) | Countability of repeated directions under temporal separation | 6 |
+| [Fan.lean](lean/Fan.lean) | Finite allocations, projected displacement and changes of clock | 71 |
+| [Cut.lean](lean/Cut.lean) | Ordered allocation and run count under the geometric prefix constraints | 43 |
+
+The formalization covers selected steps. The paper supplies the planar geometry, the measure-theoretic arguments and the proofs connecting these steps.
+
+## Verification logs
+
+[Lean replay and axiom audit](verification/lean.txt) · [Numerical checks](verification/schedules.txt)
+
+Run from the repository root with Python 3.10 or later and Lean 4.12.0 on your path. The proofs use Std only.
 
 ~~~sh
+python -X utf8 -B lean/verify.py --summary
 python -B examples/check_schedule.py
-python -X utf8 -B lean/verify.py
 ~~~
 
-The first script checks 2,000 finite examples using floating-point geometry. It includes an independent search over continuous cut positions on 1,081 inputs. The second builds the Lean modules in a fresh directory, inspects their axioms and replays their declarations. Pass the Lean executable with the --lean option if needed.
+The replay checks 129 named theorems and replays 402 safe declarations with no skipped entries. Omit `--summary` to print the statements and their axiom dependencies. The numerical checks cover 2,000 inputs, including an independent search over cut positions on 1,081 of them.
 
-| Module | Scope |
-|---|---|
-| [Fan](lean/Fan.lean) | Allocation, time and projected displacement identities |
-| [Cut](lean/Cut.lean) | Ordered allocation and run count given the geometric prefix constraints |
-| [Balance](lean/Balance.lean) | Algebra of the crossing identity and bounds on its defects |
-| [Locks](lean/Locks.lean) | Countability of repeated directions given temporal separation |
+## Examples
 
-[Lean verification log](verification/lean.txt) · [Numerical checks](verification/schedules.txt)
+[Interactive exchange (HTML, Chinese)](examples/exchange.html) · [Schedule checker (Python)](examples/check_schedule.py)
 
-The manuscript contains the geometric and measure-theoretic proofs. Only the listed parts have been formalized. The paper builds with pdfLaTeX from the single TeX file. Run it three times for the cross-references.
+Download the HTML file and open it locally. In the three-command exchange of Section 8, the horizontal command lasts half a second. Try assigning a quarter of a second to each end, then move the split slightly. Only the equal split keeps both diagonal segments clear of the open disc.
 
-## Provenance
+## Research record
 
-OpenAI Codex contributed to the mathematical development, manuscript, literature search, verification code and examples under human direction. This repository accompanies a preprint.
+OpenAI Codex assisted with the mathematical development, writing, literature search, verification code and examples under human direction.
